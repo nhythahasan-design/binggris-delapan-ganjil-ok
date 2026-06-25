@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bab 1: Command and Prohibition | Materi Ajar Bahasa Inggris Kelas VIII</title>
+<style>
+  :root{
+    --primary:#667eea;
+    --primary-dark:#4c51bf;
+    --secondary:#764ba2;
+    --accent:#f093fb;
+    --gold:#d4af37;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#2d3748;
+    --muted:#718096;
+    --border:#e2e8f0;
+    --success:#48bb78;
+    --warning:#ed8936;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    line-height:1.7;
+    color:var(--text);
+    background:var(--bg);
+  }
+  /* TOP BAR */
+  .topbar{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:10px 6vw;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.85rem;
+  }
+  .topbar a{color:#fff;text-decoration:none;opacity:.9}
+  .topbar a:hover{opacity:1;text-decoration:underline}
+  .breadcrumb{
+    background:#fff;border-bottom:1px solid var(--border);
+    padding:14px 6vw;font-size:.85rem;color:var(--muted);
+  }
+  .breadcrumb a{color:var(--primary);text-decoration:none}
+  .breadcrumb span{margin:0 8px;color:var(--border)}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);
+    color:#fff;padding:60px 6vw 70px;
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-50%;right:-10%;
+    width:500px;height:500px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);
+  }
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2}
+  .pill{
+    display:inline-block;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.3);
+    padding:6px 16px;border-radius:999px;
+    font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,4.5vw,3.4rem);
+    line-height:1.15;font-weight:800;margin-bottom:14px;
+  }
+  .hero .tagline{
+    font-size:1.15rem;opacity:.95;margin-bottom:24px;
+    max-width:760px;
+  }
+  .author-card{
+    display:inline-flex;align-items:center;gap:14px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(10px);
+    padding:12px 20px;border-radius:14px;
+    border:1px solid rgba(255,255,255,.2);
+    margin-top:14px;
+  }
+  .author-card .avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#f2d98a);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:#1a202c;
+  }
+  .author-card .info{font-size:.9rem;line-height:1.3}
+  .author-card .info strong{display:block;font-size:1rem}
+
+  /* LAYOUT */
+  .container{max-width:1100px;margin:0 auto;padding:60px 6vw}
+  .section{
+    background:var(--card);border-radius:18px;
+    padding:40px;margin-bottom:30px;
+    box-shadow:0 4px 20px rgba(0,0,0,.05);
+    border:1px solid var(--border);
+  }
+  .section-label{
+    display:inline-block;
+    width:42px;height:42px;border-radius:10px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;margin-bottom:14px;
+  }
+  .section h2{
+    font-size:1.7rem;color:var(--primary-dark);
+    margin-bottom:10px;font-weight:700;
+  }
+  .section .lead{
+    color:var(--muted);font-size:1.02rem;
+    margin-bottom:22px;line-height:1.75;
+  }
+  .section p{margin-bottom:14px;color:#4a5568}
+
+  /* DEFINITION BOX */
+  .defbox{
+    background:linear-gradient(135deg,#ebf4ff,#e6fffa);
+    border-left:4px solid var(--primary);
+    padding:20px 24px;border-radius:10px;
+    margin:18px 0;
+  }
+  .defbox .label{
+    font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--primary-dark);font-weight:700;margin-bottom:6px;
+  }
+  .defbox strong{color:var(--primary-dark);font-size:1.05rem}
+
+  /* ICON GRID */
+  .icon-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;margin:22px 0;
+  }
+  .icon-item{
+    background:#f7fafc;border:1px solid var(--border);
+    padding:20px;border-radius:12px;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .icon-item:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(102,126,234,.15);
+    border-color:var(--primary);
+  }
+  .icon-item .emoji{font-size:1.8rem;margin-bottom:10px;display:block}
+  .icon-item h4{color:var(--primary-dark);font-size:1rem;margin-bottom:6px}
+  .icon-item p{font-size:.88rem;color:var(--muted);margin:0}
+
+  /* EXAMPLE BOX */
+  .example{
+    background:#fffaf0;border-left:4px solid var(--warning);
+    padding:18px 22px;border-radius:10px;margin:16px 0;
+  }
+  .example .tag{
+    font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--warning);font-weight:700;margin-bottom:6px;
+  }
+  .example .en{font-style:italic;color:#2d3748;font-size:1.02rem;margin-bottom:4px}
+  .example .id{color:var(--muted);font-size:.92rem}
+
+  /* QURAN BOX */
+  .quran{
+    background:linear-gradient(135deg,#1a202c,#2d3748);
+    color:#fff;padding:26px 28px;border-radius:14px;
+    margin:22px 0;text-align:center;
+    border:1px solid rgba(212,175,55,.3);
+    position:relative;overflow:hidden;
+  }
+  .quran::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .quran .arabic{
+    font-family:'Amiri','Traditional Arabic',serif;
+    font-size:1.8rem;line-height:2;
+    color:var(--gold);margin-bottom:12px;
+    direction:rtl;
+  }
+  .quran .translation{
+    font-style:italic;color:#e2e8f0;
+    font-size:.98rem;margin-bottom:8px;
+  }
+  .quran .source{
+    font-size:.8rem;color:var(--gold);
+    letter-spacing:1px;
+  }
+
+  /* TABLE */
+  .table-wrap{overflow-x:auto;margin:20px 0}
+  table{
+    width:100%;border-collapse:collapse;
+    background:#fff;border-radius:10px;overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+  }
+  th{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:14px;text-align:left;
+    font-size:.9rem;font-weight:600;
+  }
+  td{
+    padding:14px;border-bottom:1px solid var(--border);
+    font-size:.92rem;color:#4a5568;
+  }
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#f7fafc}
+
+  /* VIDEO BUTTON */
+  .video-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:12px 22px;border-radius:10px;
+    text-decoration:none;font-weight:600;font-size:.92rem;
+    margin-top:14px;border:none;cursor:pointer;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .video-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(102,126,234,.35);
+  }
+
+  /* KEYWORDS */
+  .keywords{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin:20px 0;
+  }
+  .keyword{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:6px 14px;border-radius:999px;
+    font-size:.82rem;font-weight:500;
+  }
+
+  /* QUIZ BOX */
+  .quiz-box{
+    background:linear-gradient(135deg,#fef5e7,#fffaf0);
+    border:2px dashed var(--warning);
+    padding:28px;border-radius:14px;
+    text-align:center;margin:30px 0;
+  }
+  .quiz-box .icon{font-size:2.5rem;margin-bottom:10px}
+  .quiz-box h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.3rem}
+  .quiz-box p{color:var(--muted);margin-bottom:18px}
+  .quiz-btn{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--warning),#dd6b20);
+    color:#fff;padding:12px 28px;border-radius:10px;
+    text-decoration:none;font-weight:600;
+    transition:transform .3s;
+  }
+  .quiz-btn:hover{transform:translateY(-2px)}
+
+  /* NAVIGATION */
+  .nav-bottom{
+    display:flex;justify-content:space-between;gap:16px;
+    margin-top:40px;flex-wrap:wrap;
+  }
+  .nav-btn{
+    flex:1;min-width:240px;
+    background:var(--card);border:1px solid var(--border);
+    padding:20px 24px;border-radius:14px;
+    text-decoration:none;color:var(--text);
+    transition:all .3s;
+    display:flex;align-items:center;gap:14px;
+  }
+  .nav-btn:hover{
+    border-color:var(--primary);
+    box-shadow:0 8px 20px rgba(102,126,234,.15);
+    transform:translateY(-2px);
+  }
+  .nav-btn .arrow{
+    font-size:1.4rem;color:var(--primary);
+  }
+  .nav-btn .label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .nav-btn .title{font-weight:600;color:var(--primary-dark);margin-top:2px}
+  .nav-btn.prev{flex-direction:row-reverse;text-align:right}
+
+  /* MODAL */
+  .modal{
+    display:none;position:fixed;inset:0;
+    background:rgba(0,0,0,.85);z-index:1000;
+    align-items:center;justify-content:center;
+    padding:20px;
+  }
+  .modal.active{display:flex}
+  .modal-content{
+    background:#fff;border-radius:16px;
+    max-width:600px;width:100%;padding:40px;
+    text-align:center;position:relative;
+  }
+  .modal-close{
+    position:absolute;top:14px;right:18px;
+    background:none;border:none;font-size:1.6rem;
+    cursor:pointer;color:var(--muted);
+  }
+  .modal h3{color:var(--primary-dark);margin-bottom:10px}
+  .modal p{color:var(--muted);margin-bottom:20px}
+
+  /* FOOTER */
+  footer{
+    background:linear-gradient(135deg,#1a202c,#2d3748);
+    color:#cbd5e0;padding:40px 6vw 20px;
+    margin-top:40px;text-align:center;
+  }
+  footer h4{color:var(--gold);margin-bottom:10px}
+  footer p{font-size:.88rem;margin:4px 0}
+  footer a{color:var(--gold);text-decoration:none}
+  .copyright{
+    margin-top:20px;padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:.8rem;color:#718096;
+  }
+
+  @media(max-width:768px){
+    .section{padding:26px 20px}
+    .hero{padding:40px 6vw 50px}
+    .nav-bottom{flex-direction:column}
+    .nav-btn.prev{flex-direction:row;text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>📚 Materi Ajar Bahasa Inggris Kelas VIII · MTsN 6 Agam</div>
+  <a href="index.html">← Daftar Isi</a>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Daftar Isi</a>
+  <span>›</span>
+  <strong>Bab 1: Command and Prohibition</strong>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="pill">Bab 1 dari 11 · Expression</span>
+    <h1>Command and Prohibition</h1>
+    <p class="tagline">
+      Memahami kalimat perintah dan larangan dalam bahasa Inggris — sebuah fondasi komunikasi yang diajarkan oleh Rasulullah ﷺ sebagai bagian dari adab dan akhlak mulia dalam kehidupan sehari-hari.
+    </p>
+    <div class="author-card">
+      <div class="avatar">H</div>
+      <div class="info">
+        <strong>Hasnita, S.Pd.I</strong>
+        Guru Bahasa Inggris · MTsN 6 Agam
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SECTION A -->
+  <div class="section">
+    <div class="section-label">A</div>
+    <h2>Pengertian Command dan Prohibition</h2>
+    <p class="lead">
+      Command dan Prohibition merupakan dua bentuk ekspresi fungsional yang sangat penting dalam komunikasi sehari-hari. Keduanya termasuk dalam kategori <em>imperative sentences</em> (kalimat imperatif) yang berfungsi untuk memberikan instruksi, permintaan, atau larangan kepada orang lain.
+    </p>
+    <p>
+      Dalam pembelajaran bahasa Inggris, menguasai kedua ekspresi ini berarti membuka pintu komunikasi yang lebih luas — baik dalam konteks keluarga, sekolah, masyarakat, maupun kehidupan beragama. Islam sendiri sangat memperhatikan adab dalam memberi perintah dan larangan, sebagaimana dicontohkan oleh Rasulullah ﷺ.
+    </p>
+
+    <div class="defbox">
+      <div class="label">📌 Definisi</div>
+      <strong>Command (Perintah)</strong>
+      <p>Command adalah ungkapan yang digunakan untuk menyuruh atau memerintahkan seseorang melakukan sesuatu. Dalam bahasa Inggris, command umumnya menggunakan kalimat imperatif positif.</p>
+    </div>
+
+    <div class="defbox">
+      <div class="label">📌 Definisi</div>
+      <strong>Prohibition (Larangan)</strong>
+      <p>Prohibition adalah ungkapan yang digunakan untuk melarang seseorang melakukan sesuatu. Dalam bahasa Inggris, prohibition umumnya menggunakan kata <em>"Don't"</em>, <em>"Do not"</em>, atau <em>"Never"</em> di awal kalimat imperatif.</p>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-a')">🎬 Tampilkan Video: Pengantar Command & Prohibition</button>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section">
+    <div class="section-label">B</div>
+    <h2>Fungsi Sosial (Social Function)</h2>
+    <p class="lead">
+      Setiap ekspresi dalam bahasa Inggris memiliki fungsi sosial tertentu. Memahami fungsi sosial dari Command dan Prohibition membantu kita menggunakan bahasa secara tepat, sopan, dan beradab.
+    </p>
+
+    <div class="icon-grid">
+      <div class="icon-item">
+        <span class="emoji">🎯</span>
+        <h4>Memberi Instruksi</h4>
+        <p>Menyampaikan arahan atau petunjuk agar seseorang melakukan sesuatu dengan jelas.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🛡️</span>
+        <h4>Menjaga Keselamatan</h4>
+        <p>Memberikan larangan untuk mencegah bahaya atau hal yang tidak diinginkan.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🤝</span>
+        <h4>Membangun Adab</h4>
+        <p>Melatih sopan santun dalam berkomunikasi, baik kepada yang lebih tua maupun sebaya.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">📖</span>
+        <h4>Mendidik Diri</h4>
+        <p>Sebagai bentuk nasehat dan pengingat, sebagaimana perintah dan larangan dalam agama.</p>
+      </div>
+    </div>
+
+    <div class="quran">
+      <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنكُمْ</div>
+      <div class="translation">"Wahai orang-orang yang beriman! Taatilah Allah dan taatilah Rasul (Muhammad), dan Ulil Amri (pemegang kekuasaan) di antara kamu."</div>
+      <div class="source">— QS. An-Nisa [4]: 59</div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-b')">🎬 Tampilkan Video: Fungsi Sosial</button>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section">
+    <div class="section-label">C</div>
+    <h2>Struktur Linguistik</h2>
+    <p class="lead">
+      Command dan Prohibition memiliki struktur kalimat yang khas, yaitu menggunakan <strong>imperative sentence</strong> (kalimat perintah). Kalimat ini tidak menggunakan subjek secara eksplisit karena subjeknya dipahami sebagai <em>"you"</em> (kamu/anda).
+    </p>
+
+    <h3 style="color:var(--primary-dark);margin:20px 0 12px">📗 Rumus Command (Perintah)</h3>
+    <div class="defbox">
+      <strong>(Please) + Verb 1 + Object/Complement</strong>
+      <p style="margin-top:6px">Kata "Please" bersifat opsional, digunakan untuk membuat perintah terdengar lebih sopan.</p>
+    </div>
+
+    <div class="example">
+      <div class="tag">Contoh Command</div>
+      <div class="en">• Open the door, please!</div>
+      <div class="id">&nbsp;&nbsp;(Tolong buka pintunya!)</div>
+      <div class="en" style="margin-top:8px">• Read the text carefully!</div>
+      <div class="id">&nbsp;&nbsp;(Bacalah teks itu dengan saksama!)</div>
+      <div class="en" style="margin-top:8px">• Come here!</div>
+      <div class="id">&nbsp;&nbsp;(Kemari!)</div>
+    </div>
+
+    <h3 style="color:var(--primary-dark);margin:20px 0 12px">📕 Rumus Prohibition (Larangan)</h3>
+    <div class="defbox">
+      <strong>Don't + Verb 1 + Object/Complement</strong>
+      <p style="margin-top:6px">Atau bentuk lebih formal: <em>"Do not..."</em> / <em>"Never..."</em></p>
+    </div>
+
+    <div class="example">
+      <div class="tag">Contoh Prohibition</div>
+      <div class="en">• Don't make noise in the library!</div>
+      <div class="id">&nbsp;&nbsp;(Jangan membuat ribut di perpustakaan!)</div>
+      <div class="en" style="margin-top:8px">• Do not touch the exhibit!</div>
+      <div class="id">&nbsp;&nbsp;(Jangan sentuh pamerannya!)</div>
+      <div class="en" style="margin-top:8px">• Never be late for school!</div>
+      <div class="id">&nbsp;&nbsp;(Jangan pernah terlambat ke sekolah!)</div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-c')">🎬 Tampilkan Video: Struktur Kalimat</button>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="section">
+    <div class="section-label">D</div>
+    <h2>Unsur Kebahasaan (Language Features)</h2>
+    <p class="lead">
+      Untuk menggunakan Command dan Prohibition dengan baik, kita perlu memahami unsur-unsur kebahasaan yang menyertainya. Berikut adalah ciri-ciri utama dari kedua ekspresi ini:
+    </p>
+
+    <div class="icon-grid">
+      <div class="icon-item">
+        <span class="emoji">🔤</span>
+        <h4>Menggunakan Verb 1</h4>
+        <p>Kata kerja bentuk pertama (bare infinitive) tanpa "to" di awal kalimat.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">👤</span>
+        <h4>Subjek "You" Tersirat</h4>
+        <p>Subjek tidak dituliskan karena sudah dipahami sebagai orang yang diajak bicara.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">❗</span>
+        <h4>Tanda Seru (!)</h4>
+        <p>Umumnya diakhiri tanda seru untuk menunjukkan penekanan atau ketegasan.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🙏</span>
+        <h4>Kata "Please"</h4>
+        <p>Ditambahkan untuk membuat perintah terdengar lebih sopan dan halus.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🚫</span>
+        <h4>"Don't" / "Do not"</h4>
+        <p>Digunakan di awal kalimat untuk membentuk larangan (prohibition).</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🎭</span>
+        <h4>Intonasi Tegas</h4>
+        <p>Dalam bentuk lisan, intonasi biasanya tegas dan menurun di akhir kalimat.</p>
+      </div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-d')">🎬 Tampilkan Video: Unsur Kebahasaan</button>
+  </div>
+
+  <!-- SECTION E -->
+  <div class="section">
+    <div class="section-label">E</div>
+    <h2>Jenis-Jenis Command dan Prohibition</h2>
+    <p class="lead">
+      Command dan Prohibition dapat dibedakan berdasarkan tingkat kesopanan dan konteks penggunaannya. Memahami perbedaan ini penting agar kita dapat berkomunikasi dengan tepat sesuai situasi.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis</th>
+            <th>Bentuk</th>
+            <th>Contoh</th>
+            <th>Konteks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Direct Command</strong></td>
+            <td>Verb 1 + ...</td>
+            <td>"Sit down!"</td>
+            <td>Tegas, formal</td>
+          </tr>
+          <tr>
+            <td><strong>Polite Command</strong></td>
+            <td>Please + Verb 1 + ...</td>
+            <td>"Please sit down."</td>
+            <td>Sopan, umum</td>
+          </tr>
+          <tr>
+            <td><strong>Soft Request</strong></td>
+            <td>Let's / Would you...</td>
+            <td>"Let's go together."</td>
+            <td>Akrab, persuasif</td>
+          </tr>
+          <tr>
+            <td><strong>Direct Prohibition</strong></td>
+            <td>Don't + Verb 1 + ...</td>
+            <td>"Don't run!"</td>
+            <td>Tegas, peringatan</td>
+          </tr>
+          <tr>
+            <td><strong>Formal Prohibition</strong></td>
+            <td>Do not / Never + ...</td>
+            <td>"Do not enter."</td>
+            <td>Resmi, tulisan</td>
+          </tr>
+          <tr>
+            <td><strong>Advice Prohibition</strong></td>
+            <td>You'd better not...</td>
+            <td>"You'd better not stay up late."</td>
+            <td>Saran, nasehat</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-e')">🎬 Tampilkan Video: Jenis-Jenis</button>
+  </div>
+
+  <!-- SECTION F -->
+  <div class="section">
+    <div class="section-label">F</div>
+    <h2>Contoh dalam Konteks Sehari-hari</h2>
+    <p class="lead">
+      Command dan Prohibition banyak kita jumpai dalam kehidupan sehari-hari, baik di rumah, sekolah, tempat umum, maupun dalam konteks ibadah. Berikut beberapa contoh penerapannya:
+    </p>
+
+    <h3 style="color:var(--primary-dark);margin:16px 0 10px">🏫 Di Sekolah</h3>
+    <div class="example">
+      <div class="en">• Please submit your assignment on time!</div>
+      <div class="id">&nbsp;&nbsp;(Silakan kumpulkan tugasmu tepat waktu!)</div>
+      <div class="en" style="margin-top:8px">• Don't cheat during the exam!</div>
+      <div class="id">&nbsp;&nbsp;(Jangan menyontek saat ujian!)</div>
+      <div class="en" style="margin-top:8px">• Keep the classroom clean!</div>
+      <div class="id">&nbsp;&nbsp;(Jagalah kebersihan kelas!)</div>
+    </div>
+
+    <h3 style="color:var(--primary-dark);margin:16px 0 10px">🏠 Di Rumah</h3>
+    <div class="example">
+      <div class="en">• Wash your hands before eating!</div>
+      <div class="id">&nbsp;&nbsp;(Cucilah tanganmu sebelum makan!)</div>
+      <div class="en" style="margin-top:8px">• Don't forget to pray on time!</div>
+      <div class="id">&nbsp;&nbsp;(Jangan lupa shalat tepat waktu!)</div>
+      <div class="en" style="margin-top:8px">• Please help your mother in the kitchen.</div>
+      <div class="id">&nbsp;&nbsp;(Tolong bantu ibumu di dapur.)</div>
+    </div>
+
+    <h3 style="color:var(--primary-dark);margin:16px 0 10px">🕌 Di Tempat Umum</h3>
+    <div class="example">
+      <div class="en">• Do not litter!</div>
+      <div class="id">&nbsp;&nbsp;(Dilarang membuang sampah sembarangan!)</div>
+      <div class="en" style="margin-top:8px">• Please queue orderly.</div>
+      <div class="id">&nbsp;&nbsp;(Mohon antre dengan tertib.)</div>
+      <div class="en" style="margin-top:8px">• No smoking in this area!</div>
+      <div class="id">&nbsp;&nbsp;(Dilarang merokok di area ini!)</div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-f')">🎬 Tampilkan Video: Contoh Kontekstual</button>
+  </div>
+
+  <!-- SECTION G -->
+  <div class="section">
+    <div class="section-label">G</div>
+    <h2>Perspektif Islam: Perintah dan Larangan dalam Al-Quran</h2>
+    <p class="lead">
+      Dalam Islam, konsep <em>amr</em> (perintah) dan <em>nahy</em> (larangan) merupakan fondasi syariat. Seluruh ajaran Islam dapat diringkas dalam dua hal: perintah untuk dikerjakan dan larangan untuk ditinggalkan.
+    </p>
+
+    <div class="quran">
+      <div class="arabic">وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ وَمَا نَهَاكُمْ عَنْهُ فَانتَهُوا</div>
+      <div class="translation">"Apa yang diberikan Rasul kepadamu, maka terimalah. Dan apa yang dilarangnya bagimu, maka tinggalkanlah."</div>
+      <div class="source">— QS. Al-Hasyr [59]: 7</div>
+    </div>
+
+    <p>
+      Rasulullah ﷺ juga mengajarkan adab dalam memberi perintah dan larangan. Beliau bersabda bahwa hendaklah kita memerintahkan kebaikan dengan cara yang baik, dan melarang kemungkaran dengan cara yang bijak. Hal ini sejalan dengan prinsip <em>bil hikmah</em> (dengan bijaksana) dalam berkomunikasi.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Perspektif Umum</th>
+            <th>Perspektif Islam</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sumber</strong></td>
+            <td>Kaidah tata bahasa Inggris</td>
+            <td>Syariat Islam + kaidah bahasa</td>
+          </tr>
+          <tr>
+            <td><strong>Tujuan</strong></td>
+            <td>Komunikasi efektif</td>
+            <td>Komunikasi + bernilai ibadah</td>
+          </tr>
+          <tr>
+            <td><strong>Adab</strong></td>
+            <td>Kesopanan sosial</td>
+            <td>Akhlak mulia sesuai sunnah</td>
+          </tr>
+          <tr>
+            <td><strong>Contoh Utama</strong></td>
+            <td>Instruksi sehari-hari</td>
+            <td>Perintah Allah & Rasul-Nya</td>
+          </tr>
+          <tr>
+            <td><strong>Nilai Tambah</strong></td>
+            <td>Keterampilan bahasa</td>
+            <td>Dakwah & penguatan iman</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-g')">🎬 Tampilkan Video: Perspektif Islam</button>
+  </div>
+
+  <!-- SECTION H -->
+  <div class="section">
+    <div class="section-label">H</div>
+    <h2>Urgensi Mempelajari Command dan Prohibition</h2>
+    <p class="lead">
+      Mengapa Bab ini menjadi pembuka dalam pembelajaran Bahasa Inggris Kelas VIII? Karena Command dan Prohibition adalah fondasi komunikasi yang akan digunakan siswa sepanjang hayatnya, baik dalam bahasa ibu maupun bahasa asing.
+    </p>
+
+    <div class="icon-grid">
+      <div class="icon-item">
+        <span class="emoji">💬</span>
+        <h4>Komunikasi Sehari-hari</h4>
+        <p>Dasar interaksi dalam keluarga, sekolah, dan masyarakat.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">📚</span>
+        <h4>Fondasi Grammar</h4>
+        <p>Memperkuat pemahaman kalimat imperatif untuk bab-bab selanjutnya.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🌍</span>
+        <h4>Kompetensi Global</h4>
+        <p>Membuka akses komunikasi internasional dengan adab yang baik.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🕌</span>
+        <h4>Nilai Religius</h4>
+        <p>Memahami perintah dan larangan Allah dalam bahasa global.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🎓</span>
+        <h4>Persiapan Ujian</h4>
+        <p>Materi esensial yang sering muncul dalam evaluasi akademik.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🤲</span>
+        <h4>Pembentukan Karakter</h4>
+        <p>Melatih adab, kedisiplinan, dan kepatuhan pada aturan.</p>
+      </div>
+    </div>
+
+    <div class="quran">
+      <div class="arabic">خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ</div>
+      <div class="translation">"Jadilah pemaaf dan suruhlah orang mengerjakan yang ma'ruf, serta berpalinglah dari orang-orang yang bodoh."</div>
+      <div class="source">— QS. Al-A'raf [7]: 199</div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-h')">🎬 Tampilkan Video: Urgensi Pembelajaran</button>
+  </div>
+
+  <!-- KEYWORDS -->
+  <div class="section">
+    <h2 style="margin-bottom:16px">◆ Kata Kunci Bab Ini</h2>
+    <div class="keywords">
+      <span class="keyword">Command</span>
+      <span class="keyword">Prohibition</span>
+      <span class="keyword">Imperative Sentence</span>
+      <span class="keyword">Verb 1</span>
+      <span class="keyword">Don't</span>
+      <span class="keyword">Please</span>
+      <span class="keyword">Let's</span>
+      <span class="keyword">Social Function</span>
+      <span class="keyword">Amr</span>
+      <span class="keyword">Nahy</span>
+      <span class="keyword">Adab</span>
+    </div>
+
+    <div class="quran">
+      <div class="arabic">وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ</div>
+      <div class="translation">"Siapakah yang lebih baik perkataannya daripada orang yang menyeru kepada Allah, mengerjakan amal yang saleh, dan berkata: 'Sesungguhnya aku termasuk orang-orang yang menyerah diri?'"</div>
+      <div class="source">— QS. Fussilat [41]: 33</div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-box">
+    <div class="icon">📝</div>
+    <h3>Uji Pemahaman Anda</h3>
+    <p>Setelah mempelajari Bab 1, ukur pemahaman Anda melalui uji formatif yang telah disiapkan. Jawab 10 pertanyaan pilihan ganda dan esai singkat tentang Command and Prohibition.</p>
+    <a href="uji-formatif-1.html" class="quiz-btn">📝 Ikuti Uji Formatif Bab 1 →</a>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="nav-bottom">
+    <a href="index.html" class="nav-btn prev">
+      <div>
+        <div class="label">← Kembali</div>
+        <div class="title">ke Daftar Isi Buku</div>
+      </div>
+      <div class="arrow">←</div>
+    </a>
+    <a href="2.html" class="nav-btn">
+      <div class="arrow">→</div>
+      <div>
+        <div class="label">Selanjutnya →</div>
+        <div class="title">Bab 2: Compliment and Congratulation</div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<!-- MODAL VIDEO -->
+<div class="modal" id="modal-video">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:3rem;margin-bottom:10px">🎬</div>
+    <h3>Video Pembelajaran</h3>
+    <p>Video pembelajaran untuk bab ini akan segera tersedia. Silakan hubungi penulis untuk akses konten video lengkap.</p>
+    <a href="mailto:nhytha.hasan@gmail.com" class="quiz-btn">✉ Hubungi Penulis</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h4>📚 Materi Ajar Bahasa Inggris Kelas VIII</h4>
+  <p><strong style="color:#fff">Hasnita, S.Pd.I</strong></p>
+  <p>Guru Bahasa Inggris · MTsN 6 Agam</p>
+  <p>✉ <a href="mailto:nhytha.hasan@gmail.com">nhytha.hasan@gmail.com</a></p>
+  <div class="copyright">
+    © 2026 · Hasnita, S.Pd.I · MTsN 6 Agam<br>
+    Hak Cipta Dilindungi Undang-Undang
+  </div>
+</footer>
+
+<script>
+  function openModal(id){
+    document.getElementById('modal-video').classList.add('active');
+  }
+  function closeModal(){
+    document.getElementById('modal-video').classList.remove('active');
+  }
+  document.getElementById('modal-video').addEventListener('click',function(e){
+    if(e.target===this) closeModal();
+  });
+</script>
+
+</body>
+</html>

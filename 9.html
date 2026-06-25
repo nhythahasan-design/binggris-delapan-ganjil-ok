@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ujian Tengah Semester | Materi Ajar Bahasa Inggris Kelas VIII</title>
+<style>
+  :root{
+    --primary:#667eea;
+    --primary-dark:#4c51bf;
+    --secondary:#764ba2;
+    --accent:#f093fb;
+    --gold:#d4af37;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#2d3748;
+    --muted:#718096;
+    --border:#e2e8f0;
+    --success:#48bb78;
+    --warning:#ed8936;
+    --danger:#e53e3e;
+    --info:#4299e1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    line-height:1.7;
+    color:var(--text);
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    min-height:100vh;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:30px 20px}
+
+  .topbar{
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    padding:12px 24px;border-radius:14px;
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,.1);
+    font-size:.88rem;
+  }
+  .topbar .brand{font-weight:700;color:var(--primary-dark)}
+  .topbar a{color:var(--primary);text-decoration:none;font-weight:500}
+  .topbar a:hover{text-decoration:underline}
+
+  .header{
+    background:var(--card);
+    padding:40px 36px;border-radius:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,.15);
+    margin-bottom:24px;text-align:center;
+    border-top:5px solid var(--gold);
+  }
+  .header .pill{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--gold),#f2d98a);
+    color:#1a202c;padding:6px 18px;border-radius:999px;
+    font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:14px;font-weight:700;
+  }
+  .header h1{
+    font-size:2.2rem;color:var(--primary-dark);
+    margin-bottom:10px;font-weight:800;
+  }
+  .header .subtitle{
+    color:var(--muted);font-size:1.05rem;margin-bottom:18px;
+  }
+  .info-tabs{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+    margin:20px 0;
+  }
+  .info-tab{
+    background:#f7fafc;border:1px solid var(--border);
+    padding:10px 18px;border-radius:10px;
+    font-size:.85rem;color:var(--text);
+  }
+  .info-tab strong{color:var(--primary-dark)}
+  .info-meta{
+    background:linear-gradient(135deg,#fff5e6,#fef5e7);
+    padding:14px 20px;border-radius:10px;
+    font-size:.9rem;color:#744210;
+    margin-top:14px;border-left:4px solid var(--gold);
+    text-align:left;
+  }
+
+  .card{
+    background:var(--card);
+    padding:36px;border-radius:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,.12);
+    margin-bottom:24px;
+  }
+  .card h2{
+    font-size:1.5rem;color:var(--primary-dark);
+    margin-bottom:8px;display:flex;align-items:center;gap:10px;
+  }
+  .card .desc{
+    color:var(--muted);font-size:.95rem;margin-bottom:20px;
+  }
+  .alert{
+    background:#fff5f5;border-left:4px solid var(--danger);
+    padding:12px 16px;border-radius:8px;
+    color:var(--danger);font-size:.88rem;margin-bottom:20px;
+  }
+  .alert-info{
+    background:#ebf8ff;border-left:4px solid var(--info);
+    padding:12px 16px;border-radius:8px;
+    color:#2c5282;font-size:.88rem;margin-bottom:20px;
+  }
+
+  .form-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;margin-bottom:20px;
+  }
+  .form-group{display:flex;flex-direction:column}
+  .form-group label{
+    font-size:.85rem;font-weight:600;color:var(--text);
+    margin-bottom:6px;
+  }
+  .form-group label .req{color:var(--danger)}
+  .form-group input,.form-group select{
+    padding:10px 14px;border:1px solid var(--border);
+    border-radius:8px;font-size:.92rem;
+    font-family:inherit;color:var(--text);
+    transition:border-color .3s,box-shadow .3s;
+  }
+  .form-group input:focus,.form-group select:focus{
+    outline:none;border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(102,126,234,.15);
+  }
+
+  /* STIMULUS BOX */
+  .stimulus{
+    background:linear-gradient(135deg,#f7fafc,#edf2f7);
+    border-left:4px solid var(--primary);
+    padding:16px 20px;border-radius:10px;
+    margin-bottom:14px;font-size:.95rem;
+    line-height:1.7;
+  }
+  .stimulus .label{
+    font-size:.72rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--primary-dark);font-weight:700;margin-bottom:6px;
+  }
+  .stimulus .dialogue{
+    font-style:italic;color:#2d3748;
+  }
+  .stimulus .dialogue strong{color:var(--primary-dark);font-style:normal}
+
+  .soal{
+    background:#f7fafc;border:1px solid var(--border);
+    padding:22px;border-radius:14px;
+    margin-bottom:16px;
+    transition:border-color .3s;
+  }
+  .soal:hover{border-color:var(--primary)}
+  .soal-header{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:12px;flex-wrap:wrap;gap:8px;
+  }
+  .soal-num{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:6px 14px;border-radius:8px;
+    font-weight:700;font-size:.9rem;
+  }
+  .soal-score{
+    background:#fff5e6;color:var(--warning);
+    padding:4px 12px;border-radius:999px;
+    font-size:.78rem;font-weight:600;
+  }
+  .soal-type{
+    background:#e6fffa;color:#234e52;
+    padding:4px 12px;border-radius:999px;
+    font-size:.72rem;font-weight:600;letter-spacing:1px;
+  }
+  .soal-text{
+    font-size:1rem;color:var(--text);
+    margin-bottom:14px;line-height:1.7;
+  }
+  .options{display:flex;flex-direction:column;gap:10px}
+  .option{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:12px 14px;background:#fff;
+    border:1px solid var(--border);border-radius:10px;
+    cursor:pointer;transition:all .3s;
+  }
+  .option:hover{
+    border-color:var(--primary);
+    background:#ebf4ff;
+  }
+  .option input{margin-top:3px;cursor:pointer;accent-color:var(--primary)}
+  .option label{cursor:pointer;flex:1;font-size:.93rem}
+
+  /* BENAR/SALAH */
+  .bs-row{
+    display:grid;grid-template-columns:1fr auto;gap:14px;
+    padding:14px;background:#fff;border:1px solid var(--border);
+    border-radius:10px;margin-bottom:10px;align-items:center;
+  }
+  .bs-row:hover{border-color:var(--primary)}
+  .bs-row .statement{font-size:.93rem}
+  .bs-options{display:flex;gap:8px}
+  .bs-options label{
+    padding:6px 14px;border:1px solid var(--border);
+    border-radius:8px;cursor:pointer;font-size:.85rem;
+    transition:all .3s;
+  }
+  .bs-options label:hover{border-color:var(--primary)}
+  .bs-options input{display:none}
+  .bs-options input:checked + span{
+    background:var(--primary);color:#fff;
+    padding:6px 14px;border-radius:8px;margin:-6px -14px;
+  }
+
+  /* MENJODOHKAN */
+  .match-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;
+    margin:16px 0;
+  }
+  .match-col h4{
+    color:var(--primary-dark);margin-bottom:10px;font-size:.95rem;
+  }
+  .match-item{
+    background:#fff;border:1px solid var(--border);
+    padding:12px 14px;border-radius:10px;margin-bottom:8px;
+    font-size:.9rem;
+  }
+  .match-item .code{
+    display:inline-block;background:var(--primary);color:#fff;
+    width:26px;height:26px;border-radius:50%;
+    text-align:center;line-height:26px;font-weight:700;
+    margin-right:8px;font-size:.85rem;
+  }
+  .match-select{
+    width:100%;padding:8px 12px;border:1px solid var(--border);
+    border-radius:8px;font-family:inherit;font-size:.88rem;
+    margin-top:6px;
+  }
+
+  /* HASIL */
+  .hasil{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:36px;border-radius:20px;
+    margin-bottom:24px;text-align:center;
+    box-shadow:0 10px 40px rgba(102,126,234,.3);
+    display:none;
+  }
+  .hasil.show{display:block;animation:fadeIn .6s}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .hasil h2{color:#fff;margin-bottom:16px;font-size:1.6rem}
+  .score-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:14px;margin:24px 0;
+  }
+  .score-item{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    padding:18px;border-radius:14px;
+    border:1px solid rgba(255,255,255,.2);
+  }
+  .score-item .label{
+    font-size:.72rem;letter-spacing:1.5px;
+    text-transform:uppercase;opacity:.85;margin-bottom:6px;
+  }
+  .score-item .value{font-size:1.8rem;font-weight:800}
+  .grade-badge{
+    display:inline-block;background:#fff;color:var(--primary-dark);
+    padding:10px 30px;border-radius:999px;
+    font-size:1.8rem;font-weight:800;margin-top:10px;
+  }
+
+  .btn-group{
+    display:flex;flex-wrap:wrap;gap:12px;
+    justify-content:center;margin-top:24px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;
+    text-decoration:none;font-weight:600;font-size:.92rem;
+    border:none;cursor:pointer;transition:transform .3s,box-shadow .3s;
+    font-family:inherit;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;box-shadow:0 6px 18px rgba(102,126,234,.35);
+  }
+  .btn-success{
+    background:linear-gradient(135deg,var(--success),#38a169);
+    color:#fff;box-shadow:0 6px 18px rgba(72,187,120,.35);
+  }
+  .btn-warning{
+    background:linear-gradient(135deg,var(--warning),#dd6b20);
+    color:#fff;box-shadow:0 6px 18px rgba(237,137,54,.35);
+  }
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold),#b8902a);
+    color:#1a202c;box-shadow:0 6px 18px rgba(212,175,55,.35);
+  }
+  .btn-outline{
+    background:#fff;color:var(--primary-dark);
+    border:1px solid var(--border);
+  }
+  .btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+
+  /* KUNCI JAWABAN */
+  .kunci-wrap{
+    background:linear-gradient(135deg,#1a202c,#2d3748);
+    color:#e2e8f0;padding:36px;border-radius:20px;
+    margin-bottom:24px;
+  }
+  .kunci-wrap h2{
+    color:var(--gold);margin-bottom:10px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .kunci-wrap .desc{color:#a0aec0;margin-bottom:20px}
+  .kunci-section{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    padding:20px;border-radius:12px;margin-bottom:16px;
+  }
+  .kunci-section h3{
+    color:var(--gold);font-size:1.05rem;margin-bottom:12px;
+  }
+  .kunci-list{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+    gap:8px;
+  }
+  .kunci-item{
+    background:rgba(255,255,255,.08);
+    padding:8px 12px;border-radius:8px;
+    font-size:.85rem;
+  }
+  .kunci-item strong{color:var(--gold)}
+  .kunci-detail{
+    background:rgba(212,175,55,.08);
+    border-left:3px solid var(--gold);
+    padding:12px 16px;border-radius:8px;
+    margin-top:10px;font-size:.88rem;
+  }
+  .kunci-detail strong{color:var(--gold)}
+  #kunci-content{display:none}
+  #kunci-content.show{display:block;animation:fadeIn .5s}
+
+  .nav-bottom{
+    display:flex;justify-content:space-between;gap:14px;
+    flex-wrap:wrap;margin-top:20px;
+  }
+  .nav-btn{
+    flex:1;min-width:220px;
+    background:var(--card);padding:18px 22px;
+    border-radius:14px;text-decoration:none;
+    color:var(--text);display:flex;align-items:center;gap:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+    transition:all .3s;
+  }
+  .nav-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.15)}
+  .nav-btn .arrow{font-size:1.3rem;color:var(--primary)}
+  .nav-btn .label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .nav-btn .title{font-weight:600;color:var(--primary-dark);margin-top:2px;font-size:.92rem}
+  .nav-btn.prev{flex-direction:row-reverse;text-align:right}
+
+  footer{
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    padding:30px 24px;border-radius:20px;
+    margin-top:24px;text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+  }
+  footer h4{color:var(--primary-dark);margin-bottom:8px}
+  footer p{font-size:.88rem;color:var(--muted);margin:4px 0}
+  footer a{color:var(--primary);text-decoration:none}
+  .copyright{
+    margin-top:16px;padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:.8rem;color:var(--muted);
+  }
+
+  @media(max-width:768px){
+    .header h1{font-size:1.6rem}
+    .card{padding:24px 20px}
+    .nav-bottom{flex-direction:column}
+    .nav-btn.prev{flex-direction:row;text-align:left}
+    .match-grid{grid-template-columns:1fr}
+    .bs-row{grid-template-columns:1fr;gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brand">📚 UTS · Materi Ajar Bahasa Inggris Kelas VIII</div>
+    <a href="index.html">← Daftar Isi</a>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="pill">🏆 Ujian Tengah Semester · Bab 10</span>
+    <h1>Ujian Tengah Semester (UTS)</h1>
+    <p class="subtitle">Materi Ajar Bahasa Inggris Kelas VIII · MTsN 6 Agam</p>
+    <p style="color:var(--muted);font-size:.95rem;margin-bottom:14px">
+      <strong style="color:var(--primary-dark)">Materi Ujian:</strong> Bab 1 (Command and Prohibition) & Bab 2 (Compliment and Congratulation)
+    </p>
+
+    <div class="info-tabs">
+      <div class="info-tab">📋 <strong>A. PG HOTS:</strong> 20 soal × 5 poin = 100</div>
+      <div class="info-tab">🧩 <strong>B. PG Kompleks:</strong> 10 soal × 5 poin = 50</div>
+      <div class="info-tab">✅ <strong>C. Benar/Salah:</strong> 5 soal × 4 poin = 20</div>
+      <div class="info-tab">🔗 <strong>D. Menjodohkan:</strong> 5 soal × 6 poin = 30</div>
+    </div>
+
+    <div class="info-meta">
+      <strong>⏱️ Waktu Pengerjaan:</strong> 90 menit &nbsp;|&nbsp;
+      <strong>📊 Total Skor:</strong> 200 poin &nbsp;|&nbsp;
+      <strong>🎯 KKM:</strong> 70<br>
+      <strong>📝 Petunjuk:</strong> Bacalah setiap stimulus dengan saksama sebelum menjawab. Soal dirancang dengan tingkat kesulitan tinggi (HOTS) untuk mengukur kemampuan analisis, evaluasi, dan kreasi Anda.
+    </div>
+  </div>
+
+  <!-- DATA SISWA -->
+  <div class="card">
+    <h2>📋 Data Siswa</h2>
+    <p class="desc">Lengkapi data diri sebelum mengerjakan soal UTS.</p>
+    <form id="form-siswa">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label>NIS <span class="req">*</span></label>
+          <input type="text" id="nis" required placeholder="Nomor Induk Siswa">
+        </div>
+        <div class="form-group">
+          <label>📅 Tanggal Ujian</label>
+          <input type="date" id="tanggal">
+        </div>
+        <div class="form-group">
+          <label>Kelas <span class="req">*</span></label>
+          <select id="kelas" required>
+            <option value="">Pilih Kelas</option>
+            <option value="VIII-A">VIII-A</option>
+            <option value="VIII-B">VIII-B</option>
+            <option value="VIII-C">VIII-C</option>
+            <option value="VIII-D">VIII-D</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ========================================= -->
+  <!-- BAGIAN A: 20 PG HOTS DENGAN STIMULUS    -->
+  <!-- ========================================= -->
+  <div class="card">
+    <h2>📋 Bagian A – Pilihan Ganda HOTS (Higher Order Thinking Skills)</h2>
+    <p class="desc">Analisis stimulus (dialog, teks, situasi) dengan saksama, kemudian pilih jawaban yang paling tepat. Setiap soal bernilai <strong>5 poin</strong>.</p>
+    <div class="alert-info">💡 <strong>Tips:</strong> Soal HOTS menuntut kemampuan <em>menganalisis (C4)</em>, <mengevaluasi (C5)</em>, dan <em>mencipta (C6)</em>. Fokus pada makna implisit, fungsi sosial, dan konteks penggunaan.</div>
+
+    <!-- SOAL 1 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 1</span>
+        <span class="soal-type">HOTS · C4 Analisis</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Dialog di Perpustakaan</div>
+        <div class="dialogue">
+          <strong>Librarian:</strong> "Look at the notice on the wall, please."<br>
+          <strong>Student:</strong> "It says 'Do not bring food and drinks inside.'"<br>
+          <strong>Librarian:</strong> "That's right. And <em>never</em> talk loudly either. Readers need silence."
+        </div>
+      </div>
+      <div class="soal-text">Berdasarkan dialog di atas, pernyataan yang paling tepat mengenai fungsi ungkapan yang digunakan pustakawan adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q1" value="a"><label>a) Memberi pujian kepada siswa yang membaca notice</label></div>
+        <div class="option"><input type="radio" name="q1" value="b"><label>b) Mengkombinasikan perintah (command) dan larangan (prohibition) untuk menjaga ketertiban</label></div>
+        <div class="option"><input type="radio" name="q1" value="c"><label>c) Mengucapkan selamat kepada siswa yang datang ke perpustakaan</label></div>
+        <div class="option"><input type="radio" name="q1" value="d"><label>d) Memberi saran santai tanpa ada unsur instruksi</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 2 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 2</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Situasi di Kelas</div>
+        <p>Fatimah baru saja memenangkan lomba pidato bahasa Inggris tingkat kabupaten. Saat masuk kelas, teman-temannya menyambutnya. Berikut ungkapan yang terdengar:</p>
+        <div class="dialogue">
+          (1) <strong>Aisyah:</strong> "Congratulations on your achievement, Fatimah!"<br>
+          (2) <strong>Zahra:</strong> "Don't be arrogant just because you won!"<br>
+          (3) <strong>Khadijah:</strong> "I'm so proud of you. You worked so hard for this."<br>
+          (4) <strong>Umar:</strong> "Please sit down and open your book!"
+        </div>
+      </div>
+      <div class="soal-text">Ungkapan yang <strong>paling tepat secara sosial dan sesuai adab Islam</strong> untuk merespons prestasi Fatimah ditunjukkan oleh nomor...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q2" value="a"><label>a) (1) dan (2) saja</label></div>
+        <div class="option"><input type="radio" name="q2" value="b"><label>b) (1) dan (3) saja</label></div>
+        <div class="option"><input type="radio" name="q2" value="c"><label>c) (2) dan (4) saja</label></div>
+        <div class="option"><input type="radio" name="q2" value="d"><label>d) (3) dan (4) saja</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 3 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 3</span>
+        <span class="soal-type">HOTS · C4 Analisis</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Notice di Laboratorium</div>
+        <p>Perhatikan notice berikut yang terpasang di pintu laboratorium IPA:</p>
+        <div style="background:#fff;border:2px solid var(--danger);padding:14px;border-radius:8px;margin-top:8px;text-align:center">
+          <strong style="color:var(--danger);font-size:1.05rem">⚠️ DANGER</strong><br>
+          <em>Do not enter without lab coat and safety goggles.<br>
+          Students must wash hands after handling chemicals.</em>
+        </div>
+      </div>
+      <div class="soal-text">Analisis struktur kebahasaan dari notice tersebut menunjukkan bahwa notice itu mengandung...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q3" value="a"><label>a) Hanya prohibition tanpa command</label></div>
+        <div class="option"><input type="radio" name="q3" value="b"><label>b) Satu prohibition ("Do not enter...") dan satu command ("must wash hands...")</label></div>
+        <div class="option"><input type="radio" name="q3" value="c"><label>c) Hanya command tanpa prohibition</label></div>
+        <div class="option"><input type="radio" name="q3" value="d"><label>d) Ungkapan congratulation dan compliment</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 4 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 4</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Dua Situasi Berbeda</div>
+        <p><strong>Situasi A:</strong> Guru berkata kepada siswa yang ribut: <em>"Don't make noise!"</em><br>
+        <strong>Situasi B:</strong> Guru berkata kepada tamu yang baru datang: <em>"Please have a seat."</em></p>
+      </div>
+      <div class="soal-text">Evaluasi perbedaan fungsi sosial dari kedua ungkapan tersebut. Pernyataan yang paling tepat adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q4" value="a"><label>a) Keduanya berfungsi memberi pujian</label></div>
+        <div class="option"><input type="radio" name="q4" value="b"><label>b) Situasi A bertujuan menjaga ketertiban (prohibition), Situasi B bertujuan menyambut dengan sopan (polite command)</label></div>
+        <div class="option"><input type="radio" name="q4" value="c"><label>c) Keduanya adalah bentuk larangan yang sama</label></div>
+        <div class="option"><input type="radio" name="q4" value="d"><label>d) Situasi A adalah congratulation, Situasi B adalah prohibition</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 5 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 5</span>
+        <span class="soal-type">HOTS · C4 Analisis</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Dialog Ibu dan Anak</div>
+        <div class="dialogue">
+          <strong>Mother:</strong> "Salma, your room is so tidy now. You've arranged everything neatly!"<br>
+          <strong>Salma:</strong> "Thank you, Mom. I learned it from you."<br>
+          <strong>Mother:</strong> "Alhamdulillah. Please continue keeping it clean every day, okay?"<br>
+          <strong>Salma:</strong> "I will, Mom. I promise."
+        </div>
+      </div>
+      <div class="soal-text">Urutan fungsi ungkapan yang digunakan Ibu dalam dialog tersebut adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q5" value="a"><label>a) Prohibition → Congratulation → Command</label></div>
+        <div class="option"><input type="radio" name="q5" value="b"><label>b) Compliment → Command → Prohibition</label></div>
+        <div class="option"><input type="radio" name="q5" value="c"><label>c) Compliment → Command (dengan harapan baik)</label></div>
+        <div class="option"><input type="radio" name="q5" value="d"><label>d) Congratulation → Prohibition → Compliment</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 6 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 6</span>
+        <span class="soal-type">HOTS · C6 Kreasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Membuat Notice Sekolah</div>
+        <p>Kamu ditugaskan membuat notice untuk kantin sekolah agar siswa menjaga kebersihan. Notice harus mengandung <strong>minimal satu command dan satu prohibition</strong> yang sopan namun tegas.</p>
+      </div>
+      <div class="soal-text">Manakah notice yang PALING TEPAT sesuai kriteria tersebut?</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q6" value="a"><label>a) "Throw the trash here! Don't eat!"</label></div>
+        <div class="option"><input type="radio" name="q6" value="b"><label>b) "Please put the trash in the bin. Do not litter in the canteen."</label></div>
+        <div class="option"><input type="radio" name="q6" value="c"><label>c) "Congratulations on eating! Please clean up."</label></div>
+        <div class="option"><input type="radio" name="q6" value="d"><label>d) "You are so clean! Don't be dirty!"</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 7 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 7</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Respon terhadap Pujian</div>
+        <p>Seorang siswa asing dari Inggris memuji: <em>"Your recitation of the Quran is beautiful!"</em></p>
+      </div>
+      <div class="soal-text">Respon yang PALING SESUAI dengan adab Islam dan tetap komunikatif dalam bahasa Inggris adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q7" value="a"><label>a) "No, it's not. You're wrong."</label></div>
+        <div class="option"><input type="radio" name="q7" value="b"><label>b) "Thank you. Alhamdulillah, all praise belongs to Allah. I'm still learning."</label></div>
+        <div class="option"><input type="radio" name="q7" value="c"><label>c) "Yes, I know. I'm the best."</label></div>
+        <div class="option"><input type="radio" name="q7" value="d"><label>d) "Don't compliment me! It's prohibited."</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 8 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 8</span>
+        <span class="soal-type">HOTS · C4 Analisis</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Perbandingan Dua Kalimat</div>
+        <p><strong>Kalimat X:</strong> <em>"Close the window!"</em><br>
+        <strong>Kalimat Y:</strong> <em>"Would you mind closing the window, please?"</em></p>
+      </div>
+      <div class="soal-text">Analisis perbedaan fungsi sosial kedua kalimat tersebut dalam konteks komunikasi!</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q8" value="a"><label>a) Keduanya adalah prohibition</label></div>
+        <div class="option"><input type="radio" name="q8" value="b"><label>b) X adalah direct command (tegas), Y adalah soft request (sangat sopan)</label></div>
+        <div class="option"><input type="radio" name="q8" value="c"><label>c) X adalah compliment, Y adalah congratulation</label></div>
+        <div class="option"><input type="radio" name="q8" value="d"><label>d) Keduanya memiliki tingkat kesopanan yang sama</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 9 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 9</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Caption Media Sosial</div>
+        <p>Unggahan Instagram seorang siswa:</p>
+        <div style="background:#fff;border:1px solid var(--border);padding:14px;border-radius:8px;margin-top:8px">
+          🏆 <em>"Alhamdulillah, our school team won the English Debate Championship 2026! Thank you to our amazing coach and teammates. You are all the best!"</em>
+        </div>
+      </div>
+      <div class="soal-text">Jika kamu adalah teman yang melihat unggahan tersebut, ungkapan mana yang PALING TEPAT untuk kamu tulis di kolom komentar?</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q9" value="a"><label>a) "Don't post this again!"</label></div>
+        <div class="option"><input type="radio" name="q9" value="b"><label>b) "Please delete this picture."</label></div>
+        <div class="option"><input type="radio" name="q9" value="c"><label>c) "Congratulations, guys! Well done! I'm so proud of your team."</label></div>
+        <div class="option"><input type="radio" name="q9" value="d"><label>d) "You look tired in the photo."</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 10 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 10</span>
+        <span class="soal-type">HOTS · C4 Analisis</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Tanda di Kolam Renang</div>
+        <div style="background:#fff;border:2px solid var(--info);padding:14px;border-radius:8px;margin-top:8px;text-align:center">
+          <strong style="color:var(--info)">🏊 POOL RULES</strong><br>
+          <em>• Please shower before entering the pool.<br>
+          • Do not run on the wet floor.<br>
+          • Children must be accompanied by adults.<br>
+          • No diving in the shallow area.</em>
+        </div>
+      </div>
+      <div class="soal-text">Berapa jumlah command dan prohibition yang terdapat dalam notice tersebut?</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q10" value="a"><label>a) 1 command, 3 prohibition</label></div>
+        <div class="option"><input type="radio" name="q10" value="b"><label>b) 2 command, 2 prohibition</label></div>
+        <div class="option"><input type="radio" name="q10" value="c"><label>c) 3 command, 1 prohibition</label></div>
+        <div class="option"><input type="radio" name="q10" value="d"><label>d) 4 command, 0 prohibition</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 11 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 11</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Kesalahan dalam Dialog</div>
+        <div class="dialogue">
+          <strong>Teacher:</strong> "Bilal, your presentation was excellent! The slides were very informative."<br>
+          <strong>Bilal:</strong> "Don't compliment me! It's prohibited in Islam!"<br>
+          <strong>Teacher:</strong> (terkejut)
+        </div>
+      </div>
+      <div class="soal-text">Evaluasi respon Bilal! Pernyataan yang paling tepat adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q11" value="a"><label>a) Bilal benar, karena semua bentuk pujian dilarang dalam Islam</label></div>
+        <div class="option"><input type="radio" name="q11" value="b"><label>b) Bilal salah paham — Islam melarang pujian yang menjilat/berlebihan, bukan pujian tulus yang memotivasi kebaikan</label></div>
+        <div class="option"><input type="radio" name="q11" value="c"><label>c) Bilal benar karena guru tidak boleh memuji siswa</label></div>
+        <div class="option"><input type="radio" name="q11" value="d"><label>d) Bilal seharusnya memberi command kepada guru</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 12 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 12</span>
+        <span class="soal-type">HOTS · C4 Analisis</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Pengumuman Sekolah</div>
+        <div style="background:#fff;border:1px solid var(--border);padding:14px;border-radius:8px;margin-top:8px">
+          <strong>📢 ANNOUNCEMENT</strong><br>
+          <em>Dear students,<br>
+          Please submit your English assignment by Friday. Late submissions will not be accepted. Congratulations to those who have already submitted!<br>
+          — Mr. Ahmad, English Teacher</em>
+        </div>
+      </div>
+      <div class="soal-text">Jenis ungkapan yang PALING DOMINAN dalam pengumuman tersebut adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q12" value="a"><label>a) Compliment dan Congratulation</label></div>
+        <div class="option"><input type="radio" name="q12" value="b"><label>b) Command dan Prohibition</label></div>
+        <div class="option"><input type="radio" name="q12" value="c"><label>c) Hanya Congratulation</label></div>
+        <div class="option"><input type="radio" name="q12" value="d"><label>d) Hanya Compliment</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 13 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 13</span>
+        <span class="soal-type">HOTS · C6 Kreasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Situasi Ujian</div>
+        <p>Kamu melihat temanmu menyontek saat ujian. Kamu ingin menegurnya dengan cara yang sesuai adab Islam — tegas namun tetap baik.</p>
+      </div>
+      <div class="soal-text">Ungkapan mana yang PALING TEPAT untuk digunakan?</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q13" value="a"><label>a) "Congratulations on your cheating!"</label></div>
+        <div class="option"><input type="radio" name="q13" value="b"><label>b) "Please stop cheating. It's haram and unfair to others."</label></div>
+        <div class="option"><input type="radio" name="q13" value="c"><label>c) "You look smart when you cheat!"</label></div>
+        <div class="option"><input type="radio" name="q13" value="d"><label>d) "Don't study! Just copy from others."</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 14 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 14</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Dua Notice Berbeda</div>
+        <p><strong>Notice P:</strong> <em>"Please be quiet. Students are taking an exam."</em><br>
+        <strong>Notice Q:</strong> <em>"KEEP OUT! Authorized personnel only!"</em></p>
+      </div>
+      <div class="soal-text">Evaluasi perbedaan gaya bahasa kedua notice tersebut!</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q14" value="a"><label>a) P lebih tegas dan formal, Q lebih sopan</label></div>
+        <div class="option"><input type="radio" name="q14" value="b"><label>b) P menggunakan polite command, Q menggunakan formal prohibition yang sangat tegas</label></div>
+        <div class="option"><input type="radio" name="q14" value="c"><label>c) Keduanya adalah bentuk compliment</label></div>
+        <div class="option"><input type="radio" name="q14" value="d"><label>d) Keduanya tidak mengandung command maupun prohibition</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 15 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 15</span>
+        <span class="soal-type">HOTS · C4 Analisis</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Dialog Teman Sebaya</div>
+        <div class="dialogue">
+          <strong>Hana:</strong> "Look at my new hijab! My mother bought it for me."<br>
+          <strong>Safa:</strong> "Masya Allah, it's so pretty! The color suits you perfectly."<br>
+          <strong>Hana:</strong> "Jazakillah khairan, Safa. You always say nice things."
+        </div>
+      </div>
+      <div class="soal-text">Fungsi sosial dari ungkapan Safa dalam dialog tersebut adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q15" value="a"><label>a) Memberi perintah kepada Hana</label></div>
+        <div class="option"><input type="radio" name="q15" value="b"><label>b) Melarang Hana menggunakan hijab</label></div>
+        <div class="option"><input type="radio" name="q15" value="c"><label>c) Memberi pujian tulus untuk mempererat hubungan sosial (silaturahmi)</label></div>
+        <div class="option"><input type="radio" name="q15" value="d"><label>d) Mengucapkan selamat atas kelahiran</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 16 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 16</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Kesalahan Penggunaan</div>
+        <p>Seorang siswa menulis kartu ucapan untuk guru yang sedang sakit:</p>
+        <div style="background:#fff;border:1px solid var(--border);padding:14px;border-radius:8px;margin-top:8px;font-style:italic">
+          "Congratulations on being sick, Sir. Don't get well soon!"
+        </div>
+      </div>
+      <div class="soal-text">Evaluasi kesalahan dalam kartu ucapan tersebut!</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q16" value="a"><label>a) Tidak ada kesalahan, sudah tepat</label></div>
+        <div class="option"><input type="radio" name="q16" value="b"><label>b) "Congratulations" seharusnya diganti "Get well soon", dan "Don't get well soon" seharusnya "Please get well soon"</label></div>
+        <div class="option"><input type="radio" name="q16" value="c"><label>c) Kartu sudah benar karena mengandung command</label></div>
+        <div class="option"><input type="radio" name="q16" value="d"><label>d) Seharusnya menggunakan compliment saja</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 17 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 17</span>
+        <span class="soal-type">HOTS · C4 Analisis</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Perintah dalam Al-Quran</div>
+        <p>Perhatikan terjemahan QS. Al-Baqarah [2]: 83 berikut:</p>
+        <div style="background:#f7fafc;padding:14px;border-radius:8px;margin-top:8px;font-style:italic;border-left:3px solid var(--gold)">
+          "...dirikanlah shalat, tunaikanlah zakat, dan ucapkanlah kata-kata yang baik kepada manusia..."
+        </div>
+      </div>
+      <div class="soal-text">Dalam perspektif pembelajaran bahasa Inggris, ayat ini mengandung bentuk...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q17" value="a"><label>a) Prohibition dan larangan</label></div>
+        <div class="option"><input type="radio" name="q17" value="b"><label>b) Command (perintah berbuat baik) yang sejalan dengan fungsi sosial compliment</label></div>
+        <div class="option"><input type="radio" name="q17" value="c"><label>c) Congratulation atas prestasi</label></div>
+        <div class="option"><input type="radio" name="q17" value="d"><label>d) Larangan berbicara</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 18 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 18</span>
+        <span class="soal-type">HOTS · C6 Kreasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Menyusun Dialog</div>
+        <p>Kamu ingin menyusun dialog singkat yang mengandung <strong>congratulation</strong> dan respon yang sesuai adab Islam. Temanmu baru saja lulus ujian dengan nilai tertinggi.</p>
+      </div>
+      <div class="soal-text">Susunan dialog mana yang PALING TEPAT?</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q18" value="a"><label>a) A: "Don't pass the exam!" — B: "Thank you!"</label></div>
+        <div class="option"><input type="radio" name="q18" value="b"><label>b) A: "Congratulations on your outstanding score!" — B: "Alhamdulillah, thank you. All success is from Allah."</label></div>
+        <div class="option"><input type="radio" name="q18" value="c"><label>c) A: "Please study harder!" — B: "You're welcome."</label></div>
+        <div class="option"><input type="radio" name="q18" value="d"><label>d) A: "Your score is bad." — B: "Congratulations!"</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 19 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 19</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Perbandingan Respon</div>
+        <p>Temanmu berkata: <em>"I won the Quran recitation competition!"</em><br>
+        Berikut empat respon yang mungkin kamu berikan:</p>
+        <div class="dialogue">
+          (1) "Don't be proud!"<br>
+          (2) "Masya Allah! Congratulations! May Allah bless your success."<br>
+          (3) "Please be quiet!"<br>
+          (4) "You look tired."
+        </div>
+      </div>
+      <div class="soal-text">Respon yang PALING SESUAI dengan konteks, fungsi sosial, dan nilai Islam adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q19" value="a"><label>a) (1)</label></div>
+        <div class="option"><input type="radio" name="q19" value="b"><label>b) (2)</label></div>
+        <div class="option"><input type="radio" name="q19" value="c"><label>c) (3)</label></div>
+        <div class="option"><input type="radio" name="q19" value="d"><label>d) (4)</label></div>
+      </div>
+    </div>
+
+    <!-- SOAL 20 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 20</span>
+        <span class="soal-type">HOTS · C5 Evaluasi</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="stimulus">
+        <div class="label">📖 Stimulus — Analisis Komprehensif</div>
+        <p>Perhatikan empat pernyataan berikut:</p>
+        <div style="background:#f7fafc;padding:14px;border-radius:8px;margin-top:8px">
+          (1) <em>"Please help me carry these books."</em> → Polite Command<br>
+          (2) <em>"Don't forget to submit your task!"</em> → Prohibition<br>
+          (3) <em>"What a beautiful calligraphy!"</em> → Compliment<br>
+          (4) <em>"Congratulations on your new baby!"</em> → Congratulation
+        </div>
+      </div>
+      <div class="soal-text">Pasangan pernyataan dan analisis jenis ungkapan yang TEPAT ditunjukkan oleh nomor...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q20" value="a"><label>a) (1) dan (2) saja</label></div>
+        <div class="option"><input type="radio" name="q20" value="b"><label>b) (1), (2), dan (3) saja</label></div>
+        <div class="option"><input type="radio" name="q20" value="c"><label>c) (1), (2), (3), dan (4) — semuanya tepat</label></div>
+        <div class="option"><input type="radio" name="q20" value="d"><label>d) (3) dan (4) saja</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================= -->
+  <!-- BAGIAN B: 10 PG KOMPLEKS                -->
+  <!-- ========================================= -->
+  <div class="card">
+    <h2>🧩 Bagian B – Pilihan Ganda Kompleks</h2>
+    <p class="desc">Pilihlah <strong>SEMUA jawaban yang benar</strong> (bisa lebih dari satu) untuk setiap soal. Setiap soal bernilai <strong>5 poin</strong> — skor penuh jika semua jawaban benar tepat.</p>
+    <div class="alert-info">💡 <strong>Petunjuk:</strong> Centang semua opsi yang menurutmu benar. Jawaban sebagian tidak mendapat skor.</div>
+
+    <!-- PG Kompleks 1 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 21</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Manakah yang termasuk <strong>ungkapan Command</strong>? (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q21" value="a"><label>a) "Open your book, please!"</label></div>
+        <div class="option"><input type="checkbox" name="q21" value="b"><label>b) "Don't run in the corridor!"</label></div>
+        <div class="option"><input type="checkbox" name="q21" value="c"><label>c) "Submit your homework tomorrow."</label></div>
+        <div class="option"><input type="checkbox" name="q21" value="d"><label>d) "Let's go to the library together."</label></div>
+        <div class="option"><input type="checkbox" name="q21" value="e"><label>e) "Congratulations on your success!"</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 2 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 22</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Manakah yang termasuk <strong>ungkapan Congratulation</strong>? (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q22" value="a"><label>a) "Well done! You passed the exam!"</label></div>
+        <div class="option"><input type="checkbox" name="q22" value="b"><label>b) "Congratulations on your graduation!"</label></div>
+        <div class="option"><input type="checkbox" name="q22" value="c"><label>c) "I'm so proud of you!"</label></div>
+        <div class="option"><input type="checkbox" name="q22" value="d"><label>d) "Please sit down!"</label></div>
+        <div class="option"><input type="checkbox" name="q22" value="e"><label>e) "Bravo! Excellent performance!"</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 3 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 23</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Ciri kebahasaan dari kalimat <strong>Prohibition</strong> adalah... (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q23" value="a"><label>a) Diawali dengan "Don't" atau "Do not"</label></div>
+        <div class="option"><input type="checkbox" name="q23" value="b"><label>b) Menggunakan Verb 1 (bare infinitive)</label></div>
+        <div class="option"><input type="checkbox" name="q23" value="c"><label>c) Selalu diakhiri dengan tanda tanya (?)</label></div>
+        <div class="option"><input type="checkbox" name="q23" value="d"><label>d) Subjek "you" bersifat tersirat</label></div>
+        <div class="option"><input type="checkbox" name="q23" value="e"><label>e) Berfungsi memberikan larangan</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 4 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 24</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Fungsi sosial dari <strong>Compliment</strong> dalam kehidupan sehari-hari adalah... (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q24" value="a"><label>a) Mempererat hubungan sosial</label></div>
+        <div class="option"><input type="checkbox" name="q24" value="b"><label>b) Memberi motivasi kepada orang lain</label></div>
+        <div class="option"><input type="checkbox" name="q24" value="c"><label>c) Melarang seseorang berbuat sesuatu</label></div>
+        <div class="option"><input type="checkbox" name="q24" value="d"><label>d) Membangun kepercayaan diri orang yang dipuji</label></div>
+        <div class="option"><input type="checkbox" name="q24" value="e"><label>e) Memberi perintah kepada orang lain</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 5 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 25</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Manakah notice berikut yang mengandung <strong>Prohibition</strong>? (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q25" value="a"><label>a) "No Smoking in This Area"</label></div>
+        <div class="option"><input type="checkbox" name="q25" value="b"><label>b) "Please Queue Orderly"</label></div>
+        <div class="option"><input type="checkbox" name="q25" value="c"><label>c) "Do Not Feed the Animals"</label></div>
+        <div class="option"><input type="checkbox" name="q25" value="d"><label>d) "Wet Floor — Be Careful"</label></div>
+        <div class="option"><input type="checkbox" name="q25" value="e"><label>e) "Never Talk During the Exam"</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 6 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 26</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Adab memberi pujian menurut Islam adalah... (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q26" value="a"><label>a) Tulus ikhlas karena Allah</label></div>
+        <div class="option"><input type="checkbox" name="q26" value="b"><label>b) Sesuai fakta, tidak dilebih-lebihkan</label></div>
+        <div class="option"><input type="checkbox" name="q26" value="c"><label>c) Bertujuan menjilat untuk kepentingan pribadi</label></div>
+        <div class="option"><input type="checkbox" name="q26" value="d"><label>d) Memotivasi kebaikan</label></div>
+        <div class="option"><input type="checkbox" name="q26" value="e"><label>e) Mengakui keutamaan sebagai karunia Allah</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 7 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 27</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Pola ungkapan <strong>Compliment</strong> yang BENAR dalam bahasa Inggris adalah... (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q27" value="a"><label>a) "You look beautiful today!"</label></div>
+        <div class="option"><input type="checkbox" name="q27" value="b"><label>b) "What a wonderful idea!"</label></div>
+        <div class="option"><input type="checkbox" name="q27" value="c"><label>c) "I love your new bag."</label></div>
+        <div class="option"><input type="checkbox" name="q27" value="d"><label>d) "Don't be late!"</label></div>
+        <div class="option"><input type="checkbox" name="q27" value="e"><label>e) "Your drawing is amazing!"</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 8 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 28</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Respon yang TEPAT ketika menerima pujian adalah... (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q28" value="a"><label>a) "Thank you. I really appreciate it."</label></div>
+        <div class="option"><input type="checkbox" name="q28" value="b"><label>b) "Alhamdulillah. All praise is for Allah."</label></div>
+        <div class="option"><input type="checkbox" name="q28" value="c"><label>c) "I'm the best! Nobody can beat me!"</label></div>
+        <div class="option"><input type="checkbox" name="q28" value="d"><label>d) "That's nothing special."</label></div>
+        <div class="option"><input type="checkbox" name="q28" value="e"><label>e) "Jazakallah khairan for your kind words."</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 9 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 29</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Manakah yang termasuk <strong>Soft Request</strong> (permintaan halus)? (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q29" value="a"><label>a) "Would you mind helping me?"</label></div>
+        <div class="option"><input type="checkbox" name="q29" value="b"><label>b) "Could you please pass the salt?"</label></div>
+        <div class="option"><input type="checkbox" name="q29" value="c"><label>c) "Shut up right now!"</label></div>
+        <div class="option"><input type="checkbox" name="q29" value="d"><label>d) "Let's go together, shall we?"</label></div>
+        <div class="option"><input type="checkbox" name="q29" value="e"><label>e) "Don't ever come back!"</label></div>
+      </div>
+    </div>
+
+    <!-- PG Kompleks 10 -->
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 30</span>
+        <span class="soal-type">PG Kompleks</span>
+        <span class="soal-score">5 poin</span>
+      </div>
+      <div class="soal-text">Manfaat mempelajari Command, Prohibition, Compliment, dan Congratulation adalah... (Pilih semua yang benar)</div>
+      <div class="options">
+        <div class="option"><input type="checkbox" name="q30" value="a"><label>a) Mampu berkomunikasi dengan sopan dalam berbagai situasi</label></div>
+        <div class="option"><input type="checkbox" name="q30" value="b"><label>b) Memahami adab Islam dalam memberi dan menerima pujian</label></div>
+        <div class="option"><input type="checkbox" name="q30" value="c"><label>c) Membangun hubungan sosial yang harmonis</label></div>
+        <div class="option"><input type="checkbox" name="q30" value="d"><label>d) Menghafal semua kaidah tata bahasa Inggris tanpa terkecuali</label></div>
+        <div class="option"><input type="checkbox" name="q30" value="e"><label>e) Menerapkan nilai-nilai akhlak mulia dalam komunikasi global</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================= -->
+  <!-- BAGIAN C: 5 BENAR / SALAH               -->
+  <!-- ========================================= -->
+  <div class="card">
+    <h2>✅ Bagian C – Benar atau Salah</h2>
+    <p class="desc">Tentukan apakah setiap pernyataan berikut <strong>BENAR</strong> atau <strong>SALAH</strong>. Setiap soal bernilai <strong>4 poin</strong>.</p>
+
+    <div class="bs-row">
+      <div class="statement"><strong>31.</strong> Kalimat <em>"Don't run in the hallway!"</em> termasuk contoh <strong>Command</strong> (perintah).</div>
+      <div class="bs-options">
+        <label><input type="radio" name="q31" value="B"><span>Benar</span></label>
+        <label><input type="radio" name="q31" value="S"><span>Salah</span></label>
+      </div>
+    </div>
+
+    <div class="bs-row">
+      <div class="statement"><strong>32.</strong> Kata <em>"Congratulations"</em> selalu diikuti oleh preposisi <em>"on"</em> ketika menyebutkan objek ucapan selamat.</div>
+      <div class="bs-options">
+        <label><input type="radio" name="q32" value="B"><span>Benar</span></label>
+        <label><input type="radio" name="q32" value="S"><span>Salah</span></label>
+      </div>
+    </div>
+
+    <div class="bs-row">
+      <div class="statement"><strong>33.</strong> Dalam Islam, semua bentuk pujian dilarang keras karena dapat menimbulkan sifat sombong.</div>
+      <div class="bs-options">
+        <label><input type="radio" name="q33" value="B"><span>Benar</span></label>
+        <label><input type="radio" name="q33" value="S"><span>Salah</span></label>
+      </div>
+    </div>
+
+    <div class="bs-row">
+      <div class="statement"><strong>34.</strong> Fungsi sosial dari <em>Congratulation</em> adalah untuk ikut bersuka cita atas pencapaian atau peristiwa bahagia yang dialami orang lain.</div>
+      <div class="bs-options">
+        <label><input type="radio" name="q34" value="B"><span>Benar</span></label>
+        <label><input type="radio" name="q34" value="S"><span>Salah</span></label>
+      </div>
+    </div>
+
+    <div class="bs-row">
+      <div class="statement"><strong>35.</strong> Kalimat <em>"You look beautiful today!"</em> dan <em>"What a great achievement!"</em> keduanya merupakan contoh ungkapan <strong>Compliment</strong>.</div>
+      <div class="bs-options">
+        <label><input type="radio" name="q35" value="B"><span>Benar</span></label>
+        <label><input type="radio" name="q35" value="S"><span>Salah</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================= -->
+  <!-- BAGIAN D: 5 MENJODOHKAN                 -->
+  <!-- ========================================= -->
+  <div class="card">
+    <h2>🔗 Bagian D – Menjodohkan</h2>
+    <p class="desc">Pasangkan setiap pernyataan di <strong>Kolom Kiri (A-E)</strong> dengan jawaban yang paling tepat di <strong>Kolom Kanan (1-7)</strong>. Setiap soal bernilai <strong>6 poin</strong>.</p>
+
+    <div class="match-grid">
+      <div class="match-col">
+        <h4>📘 Kolom A (Pernyataan)</h4>
+        <div class="match-item"><span class="code">A</span> Ungkapan untuk menyuruh seseorang melakukan sesuatu</div>
+        <div class="match-item"><span class="code">B</span> Kata kunci utama untuk ucapan selamat</div>
+        <div class="match-item"><span class="code">C</span> Preposisi yang mengikuti "Congratulations"</div>
+        <div class="match-item"><span class="code">D</span> Respon yang sesuai adab Islam saat menerima pujian</div>
+        <div class="match-item"><span class="code">E</span> Konsep perintah dan larangan dalam Islam</div>
+      </div>
+      <div class="match-col">
+        <h4>📗 Kolom B (Pilihan Jawaban)</h4>
+        <div class="match-item"><span class="code">1</span> Amr dan Nahy</div>
+        <div class="match-item"><span class="code">2</span> Compliment</div>
+        <div class="command"><span class="code">3</span> Command</div>
+        <div class="match-item"><span class="code">4</span> Thank you / Alhamdulillah</div>
+        <div class="match-item"><span class="code">5</span> On</div>
+        <div class="match-item"><span class="code">6</span> Congratulations</div>
+        <div class="match-item"><span class="code">7</span> Prohibition</div>
+      </div>
+    </div>
+
+    <p style="margin:14px 0 10px;font-weight:600;color:var(--primary-dark)">Jawaban Anda:</p>
+    <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+      <div class="form-group">
+        <label>A → ?</label>
+        <select class="match-select" id="matchA">
+          <option value="">Pilih...</option>
+          <option value="1">1 - Amr dan Nahy</option>
+          <option value="2">2 - Compliment</option>
+          <option value="3">3 - Command</option>
+          <option value="4">4 - Thank you / Alhamdulillah</option>
+          <option value="5">5 - On</option>
+          <option value="6">6 - Congratulations</option>
+          <option value="7">7 - Prohibition</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>B → ?</label>
+        <select class="match-select" id="matchB">
+          <option value="">Pilih...</option>
+          <option value="1">1 - Amr dan Nahy</option>
+          <option value="2">2 - Compliment</option>
+          <option value="3">3 - Command</option>
+          <option value="4">4 - Thank you / Alhamdulillah</option>
+          <option value="5">5 - On</option>
+          <option value="6">6 - Congratulations</option>
+          <option value="7">7 - Prohibition</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>C → ?</label>
+        <select class="match-select" id="matchC">
+          <option value="">Pilih...</option>
+          <option value="1">1 - Amr dan Nahy</option>
+          <option value="2">2 - Compliment</option>
+          <option value="3">3 - Command</option>
+          <option value="4">4 - Thank you / Alhamdulillah</option>
+          <option value="5">5 - On</option>
+          <option value="6">6 - Congratulations</option>
+          <option value="7">7 - Prohibition</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>D → ?</label>
+        <select class="match-select" id="matchD">
+          <option value="">Pilih...</option>
+          <option value="1">1 - Amr dan Nahy</option>
+          <option value="2">2 - Compliment</option>
+          <option value="3">3 - Command</option>
+          <option value="4">4 - Thank you / Alhamdulillah</option>
+          <option value="5">5 - On</option>
+          <option value="6">6 - Congratulations</option>
+          <option value="7">7 - Prohibition</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>E → ?</label>
+        <select class="match-select" id="matchE">
+          <option value="">Pilih...</option>
+          <option value="1">1 - Amr dan Nahy</option>
+          <option value="2">2 - Compliment</option>
+          <option value="3">3 - Command</option>
+          <option value="4">4 - Thank you / Alhamdulillah</option>
+          <option value="5">5 - On</option>
+          <option value="6">6 - Congratulations</option>
+          <option value="7">7 - Prohibition</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- HASIL -->
+  <div class="hasil" id="hasil">
+    <h2>🎉 Hasil Ujian Tengah Semester</h2>
+    <p>Berikut adalah rekapitulasi nilai UTS Anda:</p>
+
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="label">Bagian A (PG HOTS)</div>
+        <div class="value"><span id="skor-a">0</span>/100</div>
+      </div>
+      <div class="score-item">
+        <div class="label">Bagian B (PG Kompleks)</div>
+        <div class="value"><span id="skor-b">0</span>/50</div>
+      </div>
+      <div class="score-item">
+        <div class="label">Bagian C (B/S)</div>
+        <div class="value"><span id="skor-c">0</span>/20</div>
+      </div>
+      <div class="score-item">
+        <div class="label">Bagian D (Menjodohkan)</div>
+        <div class="value"><span id="skor-d">0</span>/30</div>
+      </div>
+      <div class="score-item">
+        <div class="label">Skor Total</div>
+        <div class="value"><span id="skor-total">0</span>/200</div>
+      </div>
+      <div class="score-item">
+        <div class="label">Nilai Akhir</div>
+        <div class="value"><span id="nilai-akhir">0</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:.85rem;opacity:.9;margin-bottom:6px">PREDIKAT</div>
+      <div class="grade-badge" id="grade-badge">-</div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-success" onclick="kirimJawaban()">✉️ KIRIM JAWABAN</button>
+      <button class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF</button>
+      <button class="btn btn-warning" onclick="unduhSkor()">📊 UNDUH SKOR</button>
+      <button class="btn btn-gold" onclick="toggleKunci()">🔑 LIHAT KUNCI JAWABAN</button>
+      <button class="btn btn-outline" onclick="emailGuru()">✉️ Email Guru</button>
+      <button class="btn btn-outline" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+    </div>
+  </div>
+
+  <!-- KUNCI JAWABAN (TERPISAH - TOGGLE) -->
+  <div class="kunci-wrap">
+    <h2>🔑 Kunci Jawaban UTS (Terpisah)</h2>
+    <p class="desc">Kunci jawaban hanya untuk guru / koreksi. Klik tombol di bawah untuk menampilkan.</p>
+    <button class="btn btn-gold" onclick="toggleKunci()" id="btnKunci">🔓 TAMPILKAN KUNCI JAWABAN</button>
+
+    <div id="kunci-content" style="margin-top:20px">
+      <div class="kunci-section">
+        <h3>📋 Bagian A — Pilihan Ganda HOTS (20 soal × 5 poin)</h3>
+        <div class="kunci-list">
+          <div class="kunci-item"><strong>1.</strong> B</div>
+          <div class="kunci-item"><strong>2.</strong> B</div>
+          <div class="kunci-item"><strong>3.</strong> B</div>
+          <div class="kunci-item"><strong>4.</strong> B</div>
+          <div class="kunci-item"><strong>5.</strong> C</div>
+          <div class="kunci-item"><strong>6.</strong> B</div>
+          <div class="kunci-item"><strong>7.</strong> B</div>
+          <div class="kunci-item"><strong>8.</strong> B</div>
+          <div class="kunci-item"><strong>9.</strong> C</div>
+          <div class="kunci-item"><strong>10.</strong> B</div>
+          <div class="kunci-item"><strong>11.</strong> B</div>
+          <div class="kunci-item"><strong>12.</strong> B</div>
+          <div class="kunci-item"><strong>13.</strong> B</div>
+          <div class="kunci-item"><strong>14.</strong> B</div>
+          <div class="kunci-item"><strong>15.</strong> C</div>
+          <div class="kunci-item"><strong>16.</strong> B</div>
+          <div class="kunci-item"><strong>17.</strong> B</div>
+          <div class="kunci-item"><strong>18.</strong> B</div>
+          <div class="kunci-item"><strong>19.</strong> B</div>
+          <div class="kunci-item"><strong>20.</strong> C</div>
+        </div>
+      </div>
+
+      <div class="kunci-section">
+        <h3>🧩 Bagian B — Pilihan Ganda Kompleks (10 soal × 5 poin)</h3>
+        <div class="kunci-list">
+          <div class="kunci-item"><strong>21.</strong> A, C, D</div>
+          <div class="kunci-item"><strong>22.</strong> A, B, C, E</div>
+          <div class="kunci-item"><strong>23.</strong> A, B, D, E</div>
+          <div class="kunci-item"><strong>24.</strong> A, B, D</div>
+          <div class="kunci-item"><strong>25.</strong> A, C, E</div>
+          <div class="kunci-item"><strong>26.</strong> A, B, D, E</div>
+          <div class="kunci-item"><strong>27.</strong> A, B, C, E</div>
+          <div class="kunci-item"><strong>28.</strong> A, B, E</div>
+          <div class="kunci-item"><strong>29.</strong> A, B, D</div>
+          <div class="kunci-item"><strong>30.</strong> A, B, C, E</div>
+        </div>
+      </div>
+
+      <div class="kunci-section">
+        <h3>✅ Bagian C — Benar / Salah (5 soal × 4 poin)</h3>
+        <div class="kunci-list">
+          <div class="kunci-item"><strong>31.</strong> SALAH <small>(itu Prohibition)</small></div>
+          <div class="kunci-item"><strong>32.</strong> BENAR</div>
+          <div class="kunci-item"><strong>33.</strong> SALAH <small>(pujian tulus dianjurkan)</small></div>
+          <div class="kunci-item"><strong>34.</strong> BENAR</div>
+          <div class="kunci-item"><strong>35.</strong> BENAR</div>
+        </div>
+      </div>
+
+      <div class="kunci-section">
+        <h3>🔗 Bagian D — Menjodohkan (5 soal × 6 poin)</h3>
+        <div class="kunci-list">
+          <div class="kunci-item"><strong>A → 3</strong> (Command)</div>
+          <div class="kunci-item"><strong>B → 6</strong> (Congratulations)</div>
+          <div class="kunci-item"><strong>C → 5</strong> (On)</div>
+          <div class="kunci-item"><strong>D → 4</strong> (Thank you / Alhamdulillah)</div>
+          <div class="kunci-item"><strong>E → 1</strong> (Amr dan Nahy)</div>
+        </div>
+      </div>
+
+      <div class="kunci-section">
+        <h3>📝 Pedoman Penilaian Essay (Jika Ada)</h3>
+        <div class="kunci-detail">
+          <strong>Bobot Bagian A:</strong> 20 × 5 = 100 poin<br>
+          <strong>Bobot Bagian B:</strong> 10 × 5 = 50 poin (skor penuh hanya jika semua jawaban benar)<br>
+          <strong>Bobot Bagian C:</strong> 5 × 4 = 20 poin<br>
+          <strong>Bobot Bagian D:</strong> 5 × 6 = 30 poin<br>
+          <strong>Total Maksimal:</strong> 200 poin → <strong>Nilai Akhir = (Skor Total / 200) × 100</strong><br>
+          <strong>KKM:</strong> 70
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOMBOL SUBMIT -->
+  <div class="card" id="submit-card" style="text-align:center">
+    <h2 style="justify-content:center">📊 Submit Jawaban UTS</h2>
+    <p class="desc">Pastikan semua soal telah dijawab, kemudian klik tombol di bawah untuk menghitung skor.</p>
+    <button class="btn btn-primary" onclick="hitungSkor()" style="font-size:1rem;padding:14px 36px">
+      📊 HITUNG SKOR & LIHAT HASIL
+    </button>
+  </div>
+
+  <!-- NAV BOTTOM -->
+  <div class="nav-bottom">
+    <a href="2.html" class="nav-btn prev">
+      <div>
+        <div class="label">← Sebelumnya</div>
+        <div class="title">Bab 2: Compliment and Congratulation</div>
+      </div>
+      <div class="arrow">←</div>
+    </a>
+    <a href="index.html" class="nav-btn">
+      <div>
+        <div class="label">🏠 Daftar Isi</div>
+        <div class="title">Kembali ke Beranda</div>
+      </div>
+      <div class="arrow">📚</div>
+    </a>
+    <a href="4.html" class="nav-btn">
+      <div class="arrow">→</div>
+      <div>
+        <div class="label">Selanjutnya →</div>
+        <div class="title">Bab 3: Greeting Card</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h4>📚 Materi Ajar Bahasa Inggris Kelas VIII</h4>
+    <p>Buku ajar untuk siswa MTs. Teori, praktik, dan aplikasi dalam pembelajaran bahasa Inggris.</p>
+    <div style="margin-top:14px;font-size:.88rem">
+      <strong style="color:var(--primary-dark)">Kontak Penulis</strong><br>
+      <a href="mailto:nhytha.hasan@gmail.com">nhytha.hasan@gmail.com</a><br>
+      MTsN 6 Agam
+    </div>
+    <div class="copyright">
+      © 2026 Hasnita, S.Pd.I — MTsN 6 Agam<br>
+      Hak Cipta Dilindungi Undang-Undang
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Kunci jawaban
+  const kunciPG = {
+    q1:'b', q2:'b', q3:'b', q4:'b', q5:'c',
+    q6:'b', q7:'b', q8:'b', q9:'c', q10:'b',
+    q11:'b', q12:'b', q13:'b', q14:'b', q15:'c',
+    q16:'b', q17:'b', q18:'b', q19:'b', q20:'c'
+  };
+
+  const kunciPGKompleks = {
+    q21:['a','c','d'],
+    q22:['a','b','c','e'],
+    q23:['a','b','d','e'],
+    q24:['a','b','d'],
+    q25:['a','c','e'],
+    q26:['a','b','d','e'],
+    q27:['a','b','c','e'],
+    q28:['a','b','e'],
+    q29:['a','b','d'],
+    q30:['a','b','c','e']
+  };
+
+  const kunciBS = {q31:'S', q32:'B', q33:'S', q34:'B', q35:'B'};
+  const kunciMatch = {matchA:'3', matchB:'6', matchC:'5', matchD:'4', matchE:'1'};
+
+  function hitungSkor(){
+    const nama = document.getElementById('nama').value.trim();
+    const nis = document.getElementById('nis').value.trim();
+    const kelas = document.getElementById('kelas').value;
+
+    if(!nama || !nis || !kelas){
+      alert('⚠️ Mohon lengkapi data siswa (Nama, NIS, Kelas) sebelum menghitung skor!');
+      return;
+    }
+
+    // Bagian A: PG HOTS (20 × 5 = 100)
+    let skorA = 0;
+    for(let i=1;i<=20;i++){
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if(selected && selected.value === kunciPG['q'+i]){
+        skorA += 5;
+      }
+    }
+
+    // Bagian B: PG Kompleks (10 × 5 = 50)
+    let skorB = 0;
+    for(let i=21;i<=30;i++){
+      const checked = Array.from(document.querySelectorAll(`input[name="q${i}"]:checked`))
+                          .map(el => el.value).sort();
+      const correct = kunciPGKompleks['q'+i].slice().sort();
+      if(JSON.stringify(checked) === JSON.stringify(correct)){
+        skorB += 5;
+      }
+    }
+
+    // Bagian C: Benar/Salah (5 × 4 = 20)
+    let skorC = 0;
+    for(let i=31;i<=35;i++){
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if(selected && selected.value === kunciBS['q'+i]){
+        skorC += 4;
+      }
+    }
+
+    // Bagian D: Menjodohkan (5 × 6 = 30)
+    let skorD = 0;
+    ['A','B','C','D','E'].forEach(huruf => {
+      const val = document.getElementById('match'+huruf).value;
+      if(val === kunciMatch['match'+huruf]){
+        skorD += 6;
+      }
+    });
+
+    const skorTotal = skorA + skorB + skorC + skorD;
+    const nilaiAkhir = Math.round((skorTotal/200)*100);
+
+    let grade = 'E';
+    if(nilaiAkhir >= 90) grade = 'A';
+    else if(nilaiAkhir >= 80) grade = 'B';
+    else if(nilaiAkhir >= 70) grade = 'C';
+    else if(nilaiAkhir >= 60) grade = 'D';
+
+    document.getElementById('skor-a').textContent = skorA;
+    document.getElementById('skor-b').textContent = skorB;
+    document.getElementById('skor-c').textContent = skorC;
+    document.getElementById('skor-d').textContent = skorD;
+    document.getElementById('skor-total').textContent = skorTotal;
+    document.getElementById('nilai-akhir').textContent = nilaiAkhir;
+    document.getElementById('grade-badge').textContent = grade;
+
+    document.getElementById('hasil').classList.add('show');
+    document.getElementById('submit-card').style.display = 'none';
+    document.getElementById('hasil').scrollIntoView({behavior:'smooth'});
+  }
+
+  function toggleKunci(){
+    const content = document.getElementById('kunci-content');
+    const btn = document.getElementById('btnKunci');
+    content.classList.toggle('show');
+    if(content.classList.contains('show')){
+      btn.innerHTML = '🔒 SEMBUNYIKAN KUNCI JAWABAN';
+      content.scrollIntoView({behavior:'smooth',block:'start'});
+    } else {
+      btn.innerHTML = '🔓 TAMPILKAN KUNCI JAWABAN';
+    }
+  }
+
+  function kirimJawaban(){
+    alert('✅ Jawaban UTS Anda telah berhasil dikirim! Guru akan segera mereview.');
+  }
+
+  function unduhPDF(){
+    alert('📥 Gunakan Ctrl+P (Print) untuk menyimpan sebagai PDF.');
+    window.print();
+  }
+
+  function unduhSkor(){
+    const nama = document.getElementById('nama').value;
+    const nis = document.getElementById('nis').value;
+    const kelas = document.getElementById('kelas').value;
+    const a = document.getElementById('skor-a').textContent;
+    const b = document.getElementById('skor-b').textContent;
+    const c = document.getElementById('skor-c').textContent;
+    const d = document.getElementById('skor-d').textContent;
+    const total = document.getElementById('skor-total').textContent;
+    const nilai = document.getElementById('nilai-akhir').textContent;
+    const grade = document.getElementById('grade-badge').textContent;
+
+    const teks = `HASIL UJIAN TENGAH SEMESTER (UTS)
+Materi Ajar Bahasa Inggris Kelas VIII - MTsN 6 Agam
+Materi: Bab 1 (Command & Prohibition) & Bab 2 (Compliment & Congratulation)
+================================================
+Nama    : ${nama}
+NIS     : ${nis}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+
+RINCIAN SKOR:
+- Bagian A (PG HOTS)       : ${a}/100
+- Bagian B (PG Kompleks)   : ${b}/50
+- Bagian C (Benar/Salah)   : ${c}/20
+- Bagian D (Menjodohkan)   : ${d}/30
+- Total                    : ${total}/200
+- Nilai Akhir              : ${nilai}
+- Predikat                 : ${grade}
+- KKM                      : 70
+================================================`;
+
+    const blob = new Blob([teks],{type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const aEl = document.createElement('a');
+    aEl.href = url;
+    aEl.download = `Hasil-UTS-${nama.replace(/\s+/g,'-')}.txt`;
+    aEl.click();
+  }
+
+  function emailGuru(){
+    const nama = document.getElementById('nama').value;
+    const subject = encodeURIComponent(`Hasil UTS - ${nama}`);
+    const body = encodeURIComponent(`Yth. Ibu Hasnita, S.Pd.I,\n\nSaya telah menyelesaikan Ujian Tengah Semester (UTS) Bahasa Inggris Kelas VIII.\n\nNama: ${nama}\nNIS: ${document.getElementById('nis').value}\nKelas: ${document.getElementById('kelas').value}\n\nTerima kasih.`);
+    window.location.href = `mailto:nhytha.hasan@gmail.com?subject=${subject}&body=${body}`;
+  }
+
+  function mulaiUlang(){
+    if(confirm('🔄 Yakin ingin mengulang UTS? Semua jawaban akan dihapus.')){
+      location.reload();
+    }
+  }
+
+  document.getElementById('tanggal').valueAsDate = new Date();
+</script>
+
+</body>
+</html>

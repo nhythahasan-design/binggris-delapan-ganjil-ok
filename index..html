@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATERI AJAR BAHASA INGGRIS Kelas VIII | Hasnita, S.Pd.I</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #667eea;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 4rem 0;
+            margin-top: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .hero-content {
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .hero .description {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+        
+        .edition-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .author-info {
+            margin: 2rem 0;
+        }
+        
+        .author-info h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-info p {
+            color: #666;
+            margin: 0.3rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        /* Section Styles */
+        section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        section h2 {
+            font-size: 2.5rem;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-card p {
+            color: #666;
+        }
+        
+        /* Structure Section */
+        .structure-content {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .structure-content p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        /* Chapters Grid */
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .chapter-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: block;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .chapter-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .chapter-card.uts,
+        .chapter-card.uas {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        /* Author Section */
+        .author-section {
+            text-align: center;
+        }
+        
+        .author-section h3 {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-section .role {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .author-bio {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-align: left;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .quote {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            font-style: italic;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 2rem auto;
+            position: relative;
+        }
+        
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+        
+        footer h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info {
+            margin: 1rem 0;
+            color: #666;
+        }
+        
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">📚 English Mastery</div>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang Buku</a></li>
+                <li><a href="#bab">Daftar Bab</a></li>
+                <li><a href="#penulis">Penulis</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="container">
+            <div class="hero-content">
+                <div class="edition-badge">Edisi Revisi 2026</div>
+                <h1>MATERI AJAR BAHASA INGGRIS</h1>
+                <p class="subtitle">Kelas VIII - Madrasah Tsanawiyah</p>
+                <p class="description">
+                    Buku ajar komprehensif yang dirancang khusus untuk siswa kelas VIII MTs. Membahas ekspresi fungsional, tenses dasar, dan jenis teks secara sistematis dengan pendekatan komunikatif dan kontekstual sesuai kurikulum terkini.
+                </p>
+                
+                <div class="author-info">
+                    <h3>Hasnita, S.Pd.I</h3>
+                    <p>Guru Bahasa Inggris MTsN 6 Agam</p>
+                    <p>Email: nhytha.hasan@gmail.com</p>
+                </div>
+                
+                <a href="#bab" class="btn">Lihat Daftar Bab</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Buku -->
+    <section id="tentang">
+        <div class="container">
+            <h2>Tentang Buku</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: #555; line-height: 1.8;">
+                Buku ini disusun sebagai panduan belajar bahasa Inggris yang sistematis dan menyenangkan untuk siswa kelas VIII MTs. Dengan pendekatan komunikatif, buku ini mengintegrasikan penguasaan ekspresi fungsional, tata bahasa, dan keterampilan menulis teks dalam konteks kehidupan sehari-hari.
+            </p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>11 Bab Lengkap</h3>
+                    <p>Materi komprehensif dari ekspresi dasar hingga teks naratif</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Komunikatif</h3>
+                    <p>Pendekatan komunikatif dengan contoh kontekstual</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Kurikulum Terkini</h3>
+                    <p>Sesuai dengan kurikulum merdeka dan kebutuhan siswa MTs</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>UTS & UAS</h3>
+                    <p>Evaluasi pembelajaran terstruktur di setiap akhir periode</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Struktur Pembahasan -->
+    <section>
+        <div class="container">
+            <h2>Struktur Pembahasan</h2>
+            <div class="structure-content">
+                <p>Buku ini disusun secara sistematis dengan pembagian:</p>
+                <p><strong>Bab 1-4:</strong> Ekspresi Fungsional dan Teks Fungsional Pendek (Command & Prohibition, Compliment & Congratulation, Greeting Card, Notice/Caution/Warning)</p>
+                <p><strong>Bab 5-8:</strong> Penguasaan Tenses Dasar (Simple Past Tense, Present Continuous Tense, Past Continuous Tense, Future Tense)</p>
+                <p><strong>Bab 9:</strong> Recount Text - Menulis Pengalaman Pribadi</p>
+                <p><strong>Bab 10:</strong> Ujian Tengah Semester (UTS) - Evaluasi Bab 1-5</p>
+                <p><strong>Bab 11:</strong> Ujian Akhir Semester (UAS) - Evaluasi Komprehensif</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daftar Bab -->
+    <section id="bab">
+        <div class="container">
+            <h2>Daftar Bab</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+                Klik pada setiap bab untuk membuka materi lengkap (file .html terpisah). Semua bab akan terbuka di tab baru.
+            </p>
+            
+            <div class="chapters-grid">
+                <a href="1.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">1</div>
+                    <div class="chapter-title">Command and Prohibition</div>
+                </a>
+                
+                <a href="2.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">2</div>
+                    <div class="chapter-title">Compliment and Congratulation</div>
+                </a>
+                
+                <a href="3.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">3</div>
+                    <div class="chapter-title">Greeting Card</div>
+                </a>
+                
+                <a href="4.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">4</div>
+                    <div class="chapter-title">Notice, Caution and Warning</div>
+                </a>
+                
+                <a href="5.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">5</div>
+                    <div class="chapter-title">Simple Past Tense</div>
+                </a>
+                
+                <a href="6.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">6</div>
+                    <div class="chapter-title">Present Continuous Tense</div>
+                </a>
+                
+                <a href="7.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">7</div>
+                    <div class="chapter-title">Past Continuous Tense</div>
+                </a>
+                
+                <a href="8.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">8</div>
+                    <div class="chapter-title">Future Tense</div>
+                </a>
+                
+                <a href="9.html" target="_blank" class="chapter-card">
+                    <div class="chapter-number">9</div>
+                    <div class="chapter-title">Recount Text</div>
+                </a>
+                
+                <a href="10.html" target="_blank" class="chapter-card uts">
+                    <div class="chapter-number">10</div>
+                    <div class="chapter-title">Ujian Tengah Semester (UTS)</div>
+                </a>
+                
+                <a href="11.html" target="_blank" class="chapter-card uas">
+                    <div class="chapter-number">11</div>
+                    <div class="chapter-title">Ujian Akhir Semester (UAS)</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Penulis -->
+    <section id="penulis" class="author-section">
+        <div class="container">
+            <h2>Tentang Penulis</h2>
+            <h3>Hasnita, S.Pd.I</h3>
+            <p class="role">Guru Bahasa Inggris MTsN 6 Agam</p>
+            
+            <div class="author-bio">
+                <p>
+                    Hasnita adalah pendidik berdedikasi di bidang pengajaran bahasa Inggris dengan fokus pada pengembangan metode pembelajaran yang komunikatif dan menyenangkan bagi siswa madrasah. Dengan latar belakang Pendidikan Bahasa Inggris, beliau aktif mengembangkan materi ajar yang sesuai dengan kebutuhan siswa MTs dan mengintegrasikan nilai-nilai keislaman dalam pembelajaran bahasa asing.
+                </p>
+                <p>
+                    Buku ini disusun berdasarkan pengalaman mengajar di MTsN 6 Agam, di mana beliau mengamati kebutuhan siswa akan materi bahasa Inggris yang sistematis, kontekstual, dan mudah dipahami. Setiap bab dirancang dengan pendekatan bertahap dari pemahaman konsep hingga aplikasi praktis dalam komunikasi sehari-hari.
+                </p>
+            </div>
+            
+            <div class="quote">
+                Belajar bahasa Inggris bukan hanya tentang menghafal grammar, tetapi tentang membuka jendela dunia dan membangun kepercayaan diri untuk berkomunikasi secara global.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <h3>Informasi Kontak</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                Untuk informasi lebih lanjut tentang buku ini, silakan hubungi:
+            </p>
+            
+            <div class="contact-info">
+                <p><strong>Email:</strong> <a href="mailto:nhytha.hasan@gmail.com">nhytha.hasan@gmail.com</a></p>
+                <p><strong>Institusi:</strong> MTsN 6 Agam</p>
+                <p><strong>Tahun Terbit:</strong> 2026</p>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Hasnita, S.Pd.I - MTsN 6 Agam</p>
+                <p>MATERI AJAR BAHASA INGGRIS Kelas VIII</p>
+                <p>Hak Cipta Dilindungi</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

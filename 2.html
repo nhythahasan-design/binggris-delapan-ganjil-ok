@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bab 2: Compliment and Congratulation | Materi Ajar Bahasa Inggris Kelas VIII</title>
+<style>
+  :root{
+    --primary:#667eea;
+    --primary-dark:#4c51bf;
+    --secondary:#764ba2;
+    --accent:#f093fb;
+    --gold:#d4af37;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#2d3748;
+    --muted:#718096;
+    --border:#e2e8f0;
+    --success:#48bb78;
+    --warning:#ed8936;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    line-height:1.7;
+    color:var(--text);
+    background:var(--bg);
+  }
+  .topbar{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:10px 6vw;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.85rem;
+  }
+  .topbar a{color:#fff;text-decoration:none;opacity:.9}
+  .topbar a:hover{opacity:1;text-decoration:underline}
+  .breadcrumb{
+    background:#fff;border-bottom:1px solid var(--border);
+    padding:14px 6vw;font-size:.85rem;color:var(--muted);
+  }
+  .breadcrumb a{color:var(--primary);text-decoration:none}
+  .breadcrumb span{margin:0 8px;color:var(--border)}
+
+  .hero{
+    background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);
+    color:#fff;padding:60px 6vw 70px;
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-50%;right:-10%;
+    width:500px;height:500px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);
+  }
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2}
+  .pill{
+    display:inline-block;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.3);
+    padding:6px 16px;border-radius:999px;
+    font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,4.5vw,3.4rem);
+    line-height:1.15;font-weight:800;margin-bottom:14px;
+  }
+  .hero .tagline{
+    font-size:1.15rem;opacity:.95;margin-bottom:24px;
+    max-width:760px;
+  }
+  .author-card{
+    display:inline-flex;align-items:center;gap:14px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(10px);
+    padding:12px 20px;border-radius:14px;
+    border:1px solid rgba(255,255,255,.2);
+    margin-top:14px;
+  }
+  .author-card .avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#f2d98a);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:#1a202c;
+  }
+  .author-card .info{font-size:.9rem;line-height:1.3}
+  .author-card .info strong{display:block;font-size:1rem}
+
+  .container{max-width:1100px;margin:0 auto;padding:60px 6vw}
+  .section{
+    background:var(--card);border-radius:18px;
+    padding:40px;margin-bottom:30px;
+    box-shadow:0 4px 20px rgba(0,0,0,.05);
+    border:1px solid var(--border);
+  }
+  .section-label{
+    width:42px;height:42px;border-radius:10px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;margin-bottom:14px;
+  }
+  .section h2{
+    font-size:1.7rem;color:var(--primary-dark);
+    margin-bottom:10px;font-weight:700;
+  }
+  .section .lead{
+    color:var(--muted);font-size:1.02rem;
+    margin-bottom:22px;line-height:1.75;
+  }
+  .section p{margin-bottom:14px;color:#4a5568}
+
+  .defbox{
+    background:linear-gradient(135deg,#ebf4ff,#e6fffa);
+    border-left:4px solid var(--primary);
+    padding:20px 24px;border-radius:10px;
+    margin:18px 0;
+  }
+  .defbox .label{
+    font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--primary-dark);font-weight:700;margin-bottom:6px;
+  }
+  .defbox strong{color:var(--primary-dark);font-size:1.05rem}
+
+  .icon-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;margin:22px 0;
+  }
+  .icon-item{
+    background:#f7fafc;border:1px solid var(--border);
+    padding:20px;border-radius:12px;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .icon-item:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(102,126,234,.15);
+    border-color:var(--primary);
+  }
+  .icon-item .emoji{font-size:1.8rem;margin-bottom:10px;display:block}
+  .icon-item h4{color:var(--primary-dark);font-size:1rem;margin-bottom:6px}
+  .icon-item p{font-size:.88rem;color:var(--muted);margin:0}
+
+  .example{
+    background:#fffaf0;border-left:4px solid var(--warning);
+    padding:18px 22px;border-radius:10px;margin:16px 0;
+  }
+  .example .tag{
+    font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--warning);font-weight:700;margin-bottom:6px;
+  }
+  .example .en{font-style:italic;color:#2d3748;font-size:1.02rem;margin-bottom:4px}
+  .example .id{color:var(--muted);font-size:.92rem}
+
+  .quran{
+    background:linear-gradient(135deg,#1a202c,#2d3748);
+    color:#fff;padding:26px 28px;border-radius:14px;
+    margin:22px 0;text-align:center;
+    border:1px solid rgba(212,175,55,.3);
+    position:relative;overflow:hidden;
+  }
+  .quran::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .quran .arabic{
+    font-family:'Amiri','Traditional Arabic',serif;
+    font-size:1.8rem;line-height:2;
+    color:var(--gold);margin-bottom:12px;
+    direction:rtl;
+  }
+  .quran .translation{
+    font-style:italic;color:#e2e8f0;
+    font-size:.98rem;margin-bottom:8px;
+  }
+  .quran .source{
+    font-size:.8rem;color:var(--gold);
+    letter-spacing:1px;
+  }
+
+  .table-wrap{overflow-x:auto;margin:20px 0}
+  table{
+    width:100%;border-collapse:collapse;
+    background:#fff;border-radius:10px;overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+  }
+  th{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:14px;text-align:left;
+    font-size:.9rem;font-weight:600;
+  }
+  td{
+    padding:14px;border-bottom:1px solid var(--border);
+    font-size:.92rem;color:#4a5568;
+  }
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#f7fafc}
+
+  .video-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:12px 22px;border-radius:10px;
+    text-decoration:none;font-weight:600;font-size:.92rem;
+    margin-top:14px;border:none;cursor:pointer;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .video-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(102,126,234,.35);
+  }
+
+  .keywords{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin:20px 0;
+  }
+  .keyword{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:6px 14px;border-radius:999px;
+    font-size:.82rem;font-weight:500;
+  }
+
+  .quiz-box{
+    background:linear-gradient(135deg,#fef5e7,#fffaf0);
+    border:2px dashed var(--warning);
+    padding:28px;border-radius:14px;
+    text-align:center;margin:30px 0;
+  }
+  .quiz-box .icon{font-size:2.5rem;margin-bottom:10px}
+  .quiz-box h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.3rem}
+  .quiz-box p{color:var(--muted);margin-bottom:18px}
+  .quiz-btn{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--warning),#dd6b20);
+    color:#fff;padding:12px 28px;border-radius:10px;
+    text-decoration:none;font-weight:600;
+    transition:transform .3s;
+  }
+  .quiz-btn:hover{transform:translateY(-2px)}
+
+  .nav-bottom{
+    display:flex;justify-content:space-between;gap:16px;
+    margin-top:40px;flex-wrap:wrap;
+  }
+  .nav-btn{
+    flex:1;min-width:240px;
+    background:var(--card);border:1px solid var(--border);
+    padding:20px 24px;border-radius:14px;
+    text-decoration:none;color:var(--text);
+    transition:all .3s;
+    display:flex;align-items:center;gap:14px;
+  }
+  .nav-btn:hover{
+    border-color:var(--primary);
+    box-shadow:0 8px 20px rgba(102,126,234,.15);
+    transform:translateY(-2px);
+  }
+  .nav-btn .arrow{font-size:1.4rem;color:var(--primary)}
+  .nav-btn .label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .nav-btn .title{font-weight:600;color:var(--primary-dark);margin-top:2px}
+  .nav-btn.prev{flex-direction:row-reverse;text-align:right}
+
+  .modal{
+    display:none;position:fixed;inset:0;
+    background:rgba(0,0,0,.85);z-index:1000;
+    align-items:center;justify-content:center;
+    padding:20px;
+  }
+  .modal.active{display:flex}
+  .modal-content{
+    background:#fff;border-radius:16px;
+    max-width:600px;width:100%;padding:40px;
+    text-align:center;position:relative;
+  }
+  .modal-close{
+    position:absolute;top:14px;right:18px;
+    background:none;border:none;font-size:1.6rem;
+    cursor:pointer;color:var(--muted);
+  }
+  .modal h3{color:var(--primary-dark);margin-bottom:10px}
+  .modal p{color:var(--muted);margin-bottom:20px}
+
+  footer{
+    background:linear-gradient(135deg,#1a202c,#2d3748);
+    color:#cbd5e0;padding:40px 6vw 20px;
+    margin-top:40px;text-align:center;
+  }
+  footer h4{color:var(--gold);margin-bottom:10px}
+  footer p{font-size:.88rem;margin:4px 0}
+  footer a{color:var(--gold);text-decoration:none}
+  .copyright{
+    margin-top:20px;padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:.8rem;color:#718096;
+  }
+
+  @media(max-width:768px){
+    .section{padding:26px 20px}
+    .hero{padding:40px 6vw 50px}
+    .nav-bottom{flex-direction:column}
+    .nav-btn.prev{flex-direction:row;text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>📚 Materi Ajar Bahasa Inggris Kelas VIII · MTsN 6 Agam</div>
+  <a href="index.html">← Daftar Isi</a>
+</div>
+
+<div class="breadcrumb">
+  <a href="index.html">Daftar Isi</a>
+  <span>›</span>
+  <a href="1.html">Bab 1</a>
+  <span>›</span>
+  <strong>Bab 2: Compliment and Congratulation</strong>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="pill">Bab 2 dari 11 · Expression</span>
+    <h1>Compliment and Congratulation</h1>
+    <p class="tagline">
+      Memahami ungkapan pujian dan ucapan selamat dalam bahasa Inggris — sebuah bentuk akhlak mulia yang diajarkan Islam untuk saling menghargai, memotivasi, dan menebarkan kebaikan di antara sesama.
+    </p>
+    <div class="author-card">
+      <div class="avatar">H</div>
+      <div class="info">
+        <strong>Hasnita, S.Pd.I</strong>
+        Guru Bahasa Inggris · MTsN 6 Agam
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SECTION A -->
+  <div class="section">
+    <div class="section-label">A</div>
+    <h2>Pengertian Compliment dan Congratulation</h2>
+    <p class="lead">
+      Compliment dan Congratulation merupakan dua bentuk ekspresi fungsional yang sangat penting dalam membangun hubungan sosial yang harmonis. Keduanya mencerminkan sikap positif, penghargaan, dan kepedulian terhadap orang lain.
+    </p>
+    <p>
+      Dalam kehidupan sehari-hari, kita sering memberikan pujian kepada teman yang berprestasi, mengucapkan selamat kepada saudara yang lulus ujian, atau mengapresiasi penampilan seseorang. Semua itu adalah bentuk <em>compliment</em> dan <em>congratulation</em> yang mempererat tali silaturahmi.
+    </p>
+
+    <div class="defbox">
+      <div class="label">📌 Definisi</div>
+      <strong>Compliment (Pujian)</strong>
+      <p>Compliment adalah ungkapan yang digunakan untuk memuji atau memberikan apresiasi kepada seseorang atas penampilan, prestasi, kepemilikan, atau kualitas tertentu. Compliment bertujuan membuat orang lain merasa dihargai dan termotivasi.</p>
+    </div>
+
+    <div class="defbox">
+      <div class="label">📌 Definisi</div>
+      <strong>Congratulation (Ucapan Selamat)</strong>
+      <p>Congratulation adalah ungkapan yang digunakan untuk menyampaikan rasa bahagia dan ikut bersuka cita atas pencapaian, keberhasilan, atau peristiwa menyenangkan yang dialami seseorang. Congratulation menunjukkan empati dan kepedulian sosial.</p>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-a')">🎬 Tampilkan Video: Pengantar Compliment & Congratulation</button>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section">
+    <div class="section-label">B</div>
+    <h2>Fungsi Sosial (Social Function)</h2>
+    <p class="lead">
+      Setiap ungkapan dalam bahasa Inggris memiliki fungsi sosial tertentu. Memahami fungsi sosial dari Compliment dan Congratulation membantu kita membangun komunikasi yang positif, hangat, dan bermakna.
+    </p>
+
+    <div class="icon-grid">
+      <div class="icon-item">
+        <span class="emoji">🤝</span>
+        <h4>Mempererat Hubungan</h4>
+        <p>Membangun ikatan sosial yang hangat dan akrab antarindividu.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">💪</span>
+        <h4>Memberi Motivasi</h4>
+        <p>Mendorong orang lain untuk terus berprestasi dan berbuat baik.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">😊</span>
+        <h4>Membangun Kepercayaan Diri</h4>
+        <p>Membuat seseorang merasa dihargai dan percaya pada kemampuannya.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🌸</span>
+        <h4>Menebarkan Kebaikan</h4>
+        <p>Menciptakan suasana positif dan menyenangkan di lingkungan sekitar.</p>
+      </div>
+    </div>
+
+    <div class="quran">
+      <div class="arabic">وَإِذَا حُيِّيتُم بِتَحِيَّةٍ فَحَيُّوا بِأَحْسَنَ مِنْهَا أَوْ رُدُّوهَا</div>
+      <div class="translation">"Apabila kamu dihormati dengan suatu penghormatan, maka balaslah penghormatan itu dengan yang lebih baik atau kembalikanlah."</div>
+      <div class="source">— QS. An-Nisa [4]: 86</div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-b')">🎬 Tampilkan Video: Fungsi Sosial</button>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section">
+    <div class="section-label">C</div>
+    <h2>Struktur Ungkapan (Expression Patterns)</h2>
+    <p class="lead">
+      Compliment dan Congratulation memiliki pola ungkapan yang khas dalam bahasa Inggris. Memahami pola ini membantu kita menyusun kalimat pujian dan ucapan selamat dengan tepat dan alami.
+    </p>
+
+    <h3 style="color:var(--primary-dark);margin:20px 0 12px">📗 Pola Ungkapan Compliment</h3>
+    <div class="defbox">
+      <strong>1. You + look/are + adjective</strong>
+      <p style="margin-top:6px">Contoh: "You look beautiful today!" / "You are so smart!"</p>
+    </div>
+    <div class="defbox">
+      <strong>2. What a + adjective + noun!</strong>
+      <p style="margin-top:6px">Contoh: "What a beautiful dress!" / "What a great idea!"</p>
+    </div>
+    <div class="defbox">
+      <strong>3. I like/love your + noun</strong>
+      <p style="margin-top:6px">Contoh: "I love your new hairstyle!" / "I like your bag."</p>
+    </div>
+    <div class="defbox">
+      <strong>4. Your + noun + is/are + adjective</strong>
+      <p style="margin-top:6px">Contoh: "Your drawing is amazing!" / "Your English is excellent."</p>
+    </div>
+
+    <h3 style="color:var(--primary-dark);margin:20px 0 12px">📕 Pola Ungkapan Congratulation</h3>
+    <div class="defbox">
+      <strong>1. Congratulations on + noun/gerund</strong>
+      <p style="margin-top:6px">Contoh: "Congratulations on your success!" / "Congratulations on winning the competition!"</p>
+    </div>
+    <div class="defbox">
+      <strong>2. Congratulate + someone + on + noun/gerund</strong>
+      <p style="margin-top:6px">Contoh: "I congratulate you on your graduation."</p>
+    </div>
+    <div class="defbox">
+      <strong>3. I'm so proud of + someone/possessive + noun</strong>
+      <p style="margin-top:6px">Contoh: "I'm so proud of you!" / "I'm so proud of your achievement."</p>
+    </div>
+    <div class="defbox">
+      <strong>4. Well done! / Good job! / Bravo!</strong>
+      <p style="margin-top:6px">Ungkapan singkat untuk memberi apresiasi atas prestasi.</p>
+    </div>
+
+    <div class="example">
+      <div class="tag">Contoh Dialog</div>
+      <div class="en">• Rina: "I got the first rank in the exam!"</div>
+      <div class="en" style="margin-top:6px">• Dina: "Congratulations, Rina! You really deserve it."</div>
+      <div class="en" style="margin-top:6px">• Rina: "Thank you so much, Dina."</div>
+      <div class="id" style="margin-top:10px">(Rina: "Aku mendapat peringkat pertama di ujian!" — Dina: "Selamat ya, Rina! Kamu memang pantas mendapatkannya." — Rina: "Terima kasih banyak, Dina.")</div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-c')">🎬 Tampilkan Video: Struktur Ungkapan</button>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="section">
+    <div class="section-label">D</div>
+    <h2>Unsur Kebahasaan (Language Features)</h2>
+    <p class="lead">
+      Untuk menggunakan Compliment dan Congratulation dengan baik, kita perlu memahami unsur-unsur kebahasaan yang menyertainya. Berikut adalah ciri-ciri utama dari kedua ungkapan ini:
+    </p>
+
+    <div class="icon-grid">
+      <div class="icon-item">
+        <span class="emoji">✨</span>
+        <h4>Positive Adjectives</h4>
+        <p>Menggunakan kata sifat positif: beautiful, smart, great, amazing, wonderful, excellent.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🎉</span>
+        <h4>Kata "Congratulations"</h4>
+        <p>Kata kunci utama untuk ucapan selamat, selalu dalam bentuk jamak (dengan -s).</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🔗</span>
+        <h4>Preposition "On"</h4>
+        <p>Setelah "congratulations" selalu diikuti preposisi "on" + noun/gerund.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🙏</span>
+        <h4>Respon: "Thank You"</h4>
+        <p>Penerima pujian biasanya merespon dengan ungkapan terima kasih.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">💬</span>
+        <h4>Intonasi Ramah</h4>
+        <p>Dalam bentuk lisan, intonasi biasanya hangat, tulus, dan penuh semangat.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🎭</span>
+        <h4>Tulus & Spesifik</h4>
+        <p>Pujian yang baik bersifat tulus dan spesifik, bukan umum atau berlebihan.</p>
+      </div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-d')">🎬 Tampilkan Video: Unsur Kebahasaan</button>
+  </div>
+
+  <!-- SECTION E -->
+  <div class="section">
+    <div class="section-label">E</div>
+    <h2>Jenis-Jenis Compliment dan Congratulation</h2>
+    <p class="lead">
+      Compliment dan Congratulation dapat dibedakan berdasarkan objek atau konteks yang dipuji/diucapkan selamat. Memahami perbedaan ini penting agar kita dapat berkomunikasi dengan tepat sesuai situasi.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis</th>
+            <th>Objek</th>
+            <th>Contoh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Appearance Compliment</strong></td>
+            <td>Penampilan fisik</td>
+            <td>"You look stunning today!"</td>
+          </tr>
+          <tr>
+            <td><strong>Possession Compliment</strong></td>
+            <td>Barang kepemilikan</td>
+            <td>"I love your new phone!"</td>
+          </tr>
+          <tr>
+            <td><strong>Performance Compliment</strong></td>
+            <td>Kinerja/prestasi</td>
+            <td>"Your presentation was excellent!"</td>
+          </tr>
+          <tr>
+            <td><strong>Character Compliment</strong></td>
+            <td>Sifat/karakter</td>
+            <td>"You are so kind and helpful."</td>
+          </tr>
+          <tr>
+            <td><strong>Achievement Congratulation</strong></td>
+            <td>Prestasi akademik/kerja</td>
+            <td>"Congratulations on passing the exam!"</td>
+          </tr>
+          <tr>
+            <td><strong>Event Congratulation</strong></td>
+            <td>Peristiwa bahagia</td>
+            <td>"Congratulations on your wedding!"</td>
+          </tr>
+          <tr>
+            <td><strong>Competition Congratulation</strong></td>
+            <td>Kemenangan lomba</td>
+            <td>"Well done! You won the contest!"</td>
+          </tr>
+          <tr>
+            <td><strong>Religious Congratulation</strong></td>
+            <td>Perayaan keagamaan</td>
+            <td>"Happy Eid Mubarak!" / "Merry Christmas!"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-e')">🎬 Tampilkan Video: Jenis-Jenis</button>
+  </div>
+
+  <!-- SECTION F -->
+  <div class="section">
+    <div class="section-label">F</div>
+    <h2>Contoh dalam Konteks Sehari-hari</h2>
+    <p class="lead">
+      Compliment dan Congratulation banyak kita jumpai dalam kehidupan sehari-hari, baik di sekolah, rumah, maupun di tengah masyarakat. Berikut beberapa contoh penerapannya:
+    </p>
+
+    <h3 style="color:var(--primary-dark);margin:16px 0 10px">🏫 Di Sekolah</h3>
+    <div class="example">
+      <div class="en">• "Your handwriting is so neat and beautiful!"</div>
+      <div class="id">&nbsp;&nbsp;(Tulisan tanganmu sangat rapi dan indah!)</div>
+      <div class="en" style="margin-top:8px">• "Congratulations on becoming the class president!"</div>
+      <div class="id">&nbsp;&nbsp;(Selamat telah menjadi ketua kelas!)</div>
+      <div class="en" style="margin-top:8px">• "Good job! You answered all questions correctly."</div>
+      <div class="id">&nbsp;&nbsp;(Kerja bagus! Kamu menjawab semua pertanyaan dengan benar.)</div>
+    </div>
+
+    <h3 style="color:var(--primary-dark);margin:16px 0 10px">🏠 Di Rumah</h3>
+    <div class="example">
+      <div class="en">• "Mom, your cooking is delicious as always!"</div>
+      <div class="id">&nbsp;&nbsp;(Ibu, masakanmu lezat seperti biasa!)</div>
+      <div class="en" style="margin-top:8px">• "Congratulations on your promotion, Dad!"</div>
+      <div class="id">&nbsp;&nbsp;(Selamat atas kenaikan pangkatnya, Yah!)</div>
+      <div class="en" style="margin-top:8px">• "You look very pretty in that hijab, Sis."</div>
+      <div class="id">&nbsp;&nbsp;(Kamu terlihat sangat cantik dengan jilbab itu, Kak.)</div>
+    </div>
+
+    <h3 style="color:var(--primary-dark);margin:16px 0 10px">🤝 Di Tengah Teman</h3>
+    <div class="example">
+      <div class="en">• "I'm so proud of you for winning the debate competition!"</div>
+      <div class="id">&nbsp;&nbsp;(Aku sangat bangga padamu karena memenangkan lomba debat!)</div>
+      <div class="en" style="margin-top:8px">• "What a wonderful performance! You amazed everyone."</div>
+      <div class="id">&nbsp;&nbsp;(Penampilan yang luar biasa! Kamu membuat semua orang kagum.)</div>
+      <div class="en" style="margin-top:8px">• "Happy birthday! Wish you all the best."</div>
+      <div class="id">&nbsp;&nbsp;(Selamat ulang tahun! Semoga semua yang terbaik untukmu.)</div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-f')">🎬 Tampilkan Video: Contoh Kontekstual</button>
+  </div>
+
+  <!-- SECTION G -->
+  <div class="section">
+    <div class="section-label">G</div>
+    <h2>Perspektif Islam: Pujian dan Ucapan Selamat dalam Islam</h2>
+    <p class="lead">
+      Islam sangat menganjurkan umatnya untuk saling menghargai, memuji dengan tulus, dan mengucapkan selamat atas kebaikan yang diraih saudara seiman. Namun, Islam juga mengingatkan agar pujian tidak menjadi sebab kesombongan atau riya'.
+    </p>
+
+    <div class="quran">
+      <div class="arabic">وَقُولُوا لِلنَّاسِ حُسْنًا</div>
+      <div class="translation">"Dan ucapkanlah kata-kata yang baik kepada manusia."</div>
+      <div class="source">— QS. Al-Baqarah [2]: 83</div>
+    </div>
+
+    <p>
+      Rasulullah ﷺ bersabda bahwa apabila seseorang melihat saudara muslimnya berbuat baik, maka hendaklah ia memujinya agar termotivasi untuk terus berbuat baik. Namun, pujian harus disampaikan dengan jujur, tidak berlebihan, dan tidak bertujuan menjilat.
+    </p>
+
+    <div class="quran">
+      <div class="arabic">إِذَا رَأَيْتُمْ أَهْلَ الْفَضْلِ فَقُولُوا لَهُمْ الْحَمْدُ لِلَّهِ الَّذِي فَضَّلَكُمْ عَلَيْهِمْ</div>
+      <div class="translation">"Apabila kalian melihat orang-orang yang memiliki keutamaan, maka ucapkanlah: 'Segala puji bagi Allah yang telah memberikan kelebihan kepada mereka dibandingkan kalian.'"</div>
+      <div class="source">— HR. Ahmad (Hadits tentang adab memuji)</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Pujian yang Dianjurkan</th>
+            <th>Pujian yang Dilarang</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Niat</strong></td>
+            <td>Tulus ikhlas karena Allah</td>
+            <td>Menjilat / cari muka</td>
+          </tr>
+          <tr>
+            <td><strong>Kejujuran</strong></td>
+            <td>Sesuai fakta, tidak dilebih-lebihkan</td>
+            <td>Bohong atau berlebihan</td>
+          </tr>
+          <tr>
+            <td><strong>Tujuan</strong></td>
+            <td>Memotivasi kebaikan</td>
+            <td>Menimbulkan riya' / sombong</td>
+          </tr>
+          <tr>
+            <td><strong>Respon yang Dipuji</strong></td>
+            <td>Mengucap "Alhamdulillah"</td>
+            <td>Merasa lebih hebat dari orang lain</td>
+          </tr>
+          <tr>
+            <td><strong>Objek Pujian</strong></td>
+            <td>Akhlak, prestasi, amal saleh</td>
+            <td>Kecantikan fisik yang memicu fitnah</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Adab menerima pujian dalam Islam adalah dengan mengucapkan <em>"Alhamdulillah"</em> (segala puji bagi Allah) dan menyadari bahwa segala prestasi adalah karunia Allah, bukan semata-mata karena kemampuan diri sendiri. Rasulullah ﷺ mengajarkan doa: <em>"Allahumma la tu'akhidzni bima yaquluna, waghfirli ma la ya'lamuna"</em> — "Ya Allah, janganlah Engkau hukumku karena apa yang mereka katakan, dan ampunilah aku atas apa yang mereka tidak ketahui."
+    </p>
+
+    <button class="video-btn" onclick="openModal('video-g')">🎬 Tampilkan Video: Perspektif Islam</button>
+  </div>
+
+  <!-- SECTION H -->
+  <div class="section">
+    <div class="section-label">H</div>
+    <h2>Urgensi Mempelajari Compliment dan Congratulation</h2>
+    <p class="lead">
+      Mengapa Bab ini penting dipelajari oleh siswa MTs kelas VIII? Karena ungkapan pujian dan ucapan selamat adalah fondasi komunikasi sosial yang akan digunakan siswa sepanjang hayatnya, baik dalam bahasa ibu maupun bahasa asing.
+    </p>
+
+    <div class="icon-grid">
+      <div class="icon-item">
+        <span class="emoji">💬</span>
+        <h4>Komunikasi Positif</h4>
+        <p>Membangun hubungan sosial yang sehat dan saling menghargai.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🌍</span>
+        <h4>Kompetensi Global</h4>
+        <p>Mampu berkomunikasi dengan orang asing secara sopan dan beradab.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🕌</span>
+        <h4>Nilai Religius</h4>
+        <p>Mengamalkan adab Islam dalam memuji dan memberi selamat.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🎓</span>
+        <h4>Persiapan Ujian</h4>
+        <p>Materi esensial yang sering muncul dalam evaluasi akademik.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">🤲</span>
+        <h4>Pembentukan Karakter</h4>
+        <p>Melatih sikap tawadhu', jujur, dan peduli terhadap sesama.</p>
+      </div>
+      <div class="icon-item">
+        <span class="emoji">📚</span>
+        <h4>Fondasi Bab Selanjutnya</h4>
+        <p>Memperkuat pemahaman ekspresi fungsional untuk bab-bab berikutnya.</p>
+      </div>
+    </div>
+
+    <div class="quran">
+      <div class="arabic">وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ</div>
+      <div class="translation">"Dan tolong-menolonglah kamu dalam (mengerjakan) kebajikan dan takwa, dan jangan tolong-menolong dalam berbuat dosa dan pelanggaran."</div>
+      <div class="source">— QS. Al-Ma'idah [5]: 2</div>
+    </div>
+
+    <button class="video-btn" onclick="openModal('video-h')">🎬 Tampilkan Video: Urgensi Pembelajaran</button>
+  </div>
+
+  <!-- KEYWORDS -->
+  <div class="section">
+    <h2 style="margin-bottom:16px">◆ Kata Kunci Bab Ini</h2>
+    <div class="keywords">
+      <span class="keyword">Compliment</span>
+      <span class="keyword">Congratulation</span>
+      <span class="keyword">Appreciation</span>
+      <span class="keyword">Praise</span>
+      <span class="keyword">Positive Adjectives</span>
+      <span class="keyword">Congratulations on...</span>
+      <span class="keyword">I'm proud of you</span>
+      <span class="keyword">Well done</span>
+      <span class="keyword">Social Function</span>
+      <span class="keyword">Adab Memuji</span>
+      <span class="keyword">Tawadhu'</span>
+      <span class="keyword">Silaturahmi</span>
+    </div>
+
+    <div class="quran">
+      <div class="arabic">وَقُل لِّعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ</div>
+      <div class="translation">"Dan katakanlah kepada hamba-hamba-Ku: 'Hendaklah mereka mengucapkan perkataan yang lebih baik (lebih benar).'"</div>
+      <div class="source">— QS. Al-Isra [17]: 53</div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-box">
+    <div class="icon">📝</div>
+    <h3>Uji Pemahaman Anda</h3>
+    <p>Setelah mempelajari Bab 2, ukur pemahaman Anda melalui uji formatif yang telah disiapkan. Jawab 10 pertanyaan pilihan ganda dan esai singkat tentang Compliment and Congratulation.</p>
+    <a href="uji-formatif-2.html" class="quiz-btn">📝 Ikuti Uji Formatif Bab 2 →</a>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="nav-bottom">
+    <a href="1.html" class="nav-btn prev">
+      <div>
+        <div class="label">← Sebelumnya</div>
+        <div class="title">Bab 1: Command and Prohibition</div>
+      </div>
+      <div class="arrow">←</div>
+    </a>
+    <a href="3.html" class="nav-btn">
+      <div class="arrow">→</div>
+      <div>
+        <div class="label">Selanjutnya →</div>
+        <div class="title">Bab 3: Greeting Card</div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<!-- MODAL VIDEO -->
+<div class="modal" id="modal-video">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:3rem;margin-bottom:10px">🎬</div>
+    <h3>Video Pembelajaran</h3>
+    <p>Video pembelajaran untuk bab ini akan segera tersedia. Silakan hubungi penulis untuk akses konten video lengkap.</p>
+    <a href="mailto:nhytha.hasan@gmail.com" class="quiz-btn">✉ Hubungi Penulis</a>
+  </div>
+</div>
+
+<footer>
+  <h4>📚 Materi Ajar Bahasa Inggris Kelas VIII</h4>
+  <p><strong style="color:#fff">Hasnita, S.Pd.I</strong></p>
+  <p>Guru Bahasa Inggris · MTsN 6 Agam</p>
+  <p>✉ <a href="mailto:nhytha.hasan@gmail.com">nhytha.hasan@gmail.com</a></p>
+  <div class="copyright">
+    © 2026 · Hasnita, S.Pd.I · MTsN 6 Agam<br>
+    Hak Cipta Dilindungi Undang-Undang
+  </div>
+</footer>
+
+<script>
+  function openModal(id){
+    document.getElementById('modal-video').classList.add('active');
+  }
+  function closeModal(){
+    document.getElementById('modal-video').classList.remove('active');
+  }
+  document.getElementById('modal-video').addEventListener('click',function(e){
+    if(e.target===this) closeModal();
+  });
+</script>
+
+</body>
+</html>

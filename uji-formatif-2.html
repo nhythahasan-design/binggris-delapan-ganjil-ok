@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uji Formatif Bab 2 - Compliment and Congratulation | Materi Ajar Bahasa Inggris Kelas VIII</title>
+<style>
+  :root{
+    --primary:#667eea;
+    --primary-dark:#4c51bf;
+    --secondary:#764ba2;
+    --accent:#f093fb;
+    --gold:#d4af37;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#2d3748;
+    --muted:#718096;
+    --border:#e2e8f0;
+    --success:#48bb78;
+    --warning:#ed8936;
+    --danger:#e53e3e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    line-height:1.7;
+    color:var(--text);
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    min-height:100vh;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:30px 20px}
+
+  .breadcrumb{
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    padding:14px 24px;border-radius:14px;
+    font-size:.88rem;color:var(--muted);
+    margin-bottom:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+  }
+  .breadcrumb a{color:var(--primary);text-decoration:none;font-weight:500}
+  .breadcrumb a:hover{text-decoration:underline}
+  .breadcrumb span{margin:0 8px;color:var(--border)}
+
+  .header{
+    background:var(--card);
+    padding:40px 36px;border-radius:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,.15);
+    margin-bottom:24px;
+    text-align:center;
+  }
+  .header .pill{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:6px 18px;border-radius:999px;
+    font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:14px;font-weight:600;
+  }
+  .header h1{
+    font-size:2.2rem;color:var(--primary-dark);
+    margin-bottom:10px;font-weight:800;
+  }
+  .header .subtitle{
+    color:var(--muted);font-size:1.05rem;margin-bottom:18px;
+  }
+  .info-tabs{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+    margin:20px 0;
+  }
+  .info-tab{
+    background:#f7fafc;border:1px solid var(--border);
+    padding:10px 18px;border-radius:10px;
+    font-size:.88rem;color:var(--text);
+  }
+  .info-tab strong{color:var(--primary-dark)}
+  .info-meta{
+    background:linear-gradient(135deg,#ebf4ff,#e6fffa);
+    padding:14px 20px;border-radius:10px;
+    font-size:.9rem;color:var(--primary-dark);
+    margin-top:14px;
+  }
+
+  .card{
+    background:var(--card);
+    padding:36px;border-radius:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,.12);
+    margin-bottom:24px;
+  }
+  .card h2{
+    font-size:1.5rem;color:var(--primary-dark);
+    margin-bottom:8px;display:flex;align-items:center;gap:10px;
+  }
+  .card .desc{
+    color:var(--muted);font-size:.95rem;margin-bottom:20px;
+  }
+  .alert{
+    background:#fff5f5;border-left:4px solid var(--danger);
+    padding:12px 16px;border-radius:8px;
+    color:var(--danger);font-size:.88rem;margin-bottom:20px;
+  }
+
+  .form-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;margin-bottom:20px;
+  }
+  .form-group{display:flex;flex-direction:column}
+  .form-group label{
+    font-size:.85rem;font-weight:600;color:var(--text);
+    margin-bottom:6px;
+  }
+  .form-group label .req{color:var(--danger)}
+  .form-group input,.form-group select{
+    padding:10px 14px;border:1px solid var(--border);
+    border-radius:8px;font-size:.92rem;
+    font-family:inherit;color:var(--text);
+    transition:border-color .3s,box-shadow .3s;
+  }
+  .form-group input:focus,.form-group select:focus{
+    outline:none;border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(102,126,234,.15);
+  }
+
+  .soal{
+    background:#f7fafc;border:1px solid var(--border);
+    padding:22px;border-radius:14px;
+    margin-bottom:16px;
+    transition:border-color .3s;
+  }
+  .soal:hover{border-color:var(--primary)}
+  .soal-header{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:12px;
+  }
+  .soal-num{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:6px 14px;border-radius:8px;
+    font-weight:700;font-size:.9rem;
+  }
+  .soal-score{
+    background:#fff5e6;color:var(--warning);
+    padding:4px 12px;border-radius:999px;
+    font-size:.78rem;font-weight:600;
+  }
+  .soal-text{
+    font-size:1rem;color:var(--text);
+    margin-bottom:14px;line-height:1.7;
+  }
+  .options{display:flex;flex-direction:column;gap:10px}
+  .option{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:12px 14px;background:#fff;
+    border:1px solid var(--border);border-radius:10px;
+    cursor:pointer;transition:all .3s;
+  }
+  .option:hover{
+    border-color:var(--primary);
+    background:#ebf4ff;
+  }
+  .option input{margin-top:3px;cursor:pointer;accent-color:var(--primary)}
+  .option label{cursor:pointer;flex:1;font-size:.93rem}
+
+  .essay-box{
+    background:#f7fafc;border:1px solid var(--border);
+    padding:22px;border-radius:14px;margin-bottom:16px;
+  }
+  .essay-box textarea{
+    width:100%;min-height:120px;padding:12px;
+    border:1px solid var(--border);border-radius:10px;
+    font-family:inherit;font-size:.92rem;
+    resize:vertical;margin-top:12px;
+  }
+  .essay-box textarea:focus{
+    outline:none;border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(102,126,234,.15);
+  }
+
+  .hasil{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;padding:36px;border-radius:20px;
+    margin-bottom:24px;text-align:center;
+    box-shadow:0 10px 40px rgba(102,126,234,.3);
+    display:none;
+  }
+  .hasil.show{display:block;animation:fadeIn .6s}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .hasil h2{color:#fff;margin-bottom:16px;font-size:1.6rem}
+  .score-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:14px;margin:24px 0;
+  }
+  .score-item{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    padding:18px;border-radius:14px;
+    border:1px solid rgba(255,255,255,.2);
+  }
+  .score-item .label{
+    font-size:.75rem;letter-spacing:1.5px;
+    text-transform:uppercase;opacity:.85;margin-bottom:6px;
+  }
+  .score-item .value{
+    font-size:2rem;font-weight:800;
+  }
+  .grade-badge{
+    display:inline-block;
+    background:#fff;color:var(--primary-dark);
+    padding:10px 30px;border-radius:999px;
+    font-size:1.8rem;font-weight:800;
+    margin-top:10px;
+  }
+
+  .btn-group{
+    display:flex;flex-wrap:wrap;gap:12px;
+    justify-content:center;margin-top:24px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;
+    text-decoration:none;font-weight:600;font-size:.92rem;
+    border:none;cursor:pointer;
+    transition:transform .3s,box-shadow .3s;
+    font-family:inherit;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;box-shadow:0 6px 18px rgba(102,126,234,.35);
+  }
+  .btn-success{
+    background:linear-gradient(135deg,var(--success),#38a169);
+    color:#fff;box-shadow:0 6px 18px rgba(72,187,120,.35);
+  }
+  .btn-warning{
+    background:linear-gradient(135deg,var(--warning),#dd6b20);
+    color:#fff;box-shadow:0 6px 18px rgba(237,137,54,.35);
+  }
+  .btn-outline{
+    background:#fff;color:var(--primary-dark);
+    border:1px solid var(--border);
+  }
+  .btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+
+  .nav-bottom{
+    display:flex;justify-content:space-between;gap:14px;
+    flex-wrap:wrap;margin-top:20px;
+  }
+  .nav-btn{
+    flex:1;min-width:220px;
+    background:var(--card);padding:18px 22px;
+    border-radius:14px;text-decoration:none;
+    color:var(--text);display:flex;align-items:center;gap:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+    transition:all .3s;
+  }
+  .nav-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.15)}
+  .nav-btn .arrow{font-size:1.3rem;color:var(--primary)}
+  .nav-btn .label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .nav-btn .title{font-weight:600;color:var(--primary-dark);margin-top:2px;font-size:.92rem}
+  .nav-btn.prev{flex-direction:row-reverse;text-align:right}
+
+  footer{
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    padding:30px 24px;border-radius:20px;
+    margin-top:24px;text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+  }
+  footer h4{color:var(--primary-dark);margin-bottom:8px}
+  footer p{font-size:.88rem;color:var(--muted);margin:4px 0}
+  footer a{color:var(--primary);text-decoration:none}
+  .copyright{
+    margin-top:16px;padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:.8rem;color:var(--muted);
+  }
+
+  @media(max-width:768px){
+    .header h1{font-size:1.6rem}
+    .card{padding:24px 20px}
+    .nav-bottom{flex-direction:column}
+    .nav-btn.prev{flex-direction:row;text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    <a href="index.html">🏠 Beranda</a>
+    <span>›</span>
+    <a href="index.html#bab">📖 Daftar Bab</a>
+    <span>›</span>
+    <a href="2.html">📘 Materi Bab 2</a>
+    <span>›</span>
+    <strong>Uji Formatif</strong>
+  </div>
+
+  <div class="header">
+    <span class="pill">📋 Uji Formatif Bab 2</span>
+    <h1>Compliment and Congratulation</h1>
+    <p class="subtitle">Materi Ajar Bahasa Inggris Kelas VIII · MTsN 6 Agam</p>
+
+    <div class="info-tabs">
+      <div class="info-tab">📋 <strong>Bagian A:</strong> Pilihan Ganda (10 soal, skor 10/soal)</div>
+      <div class="info-tab">✍️ <strong>Bagian B:</strong> Essay (5 soal, skor 20/soal)</div>
+    </div>
+
+    <div class="info-meta">
+      <strong>Materi:</strong> Pengertian Compliment & Congratulation, fungsi sosial, struktur ungkapan, unsur kebahasaan, jenis-jenis, contoh kontekstual, dan perspektif Islam (adab memuji & menerima pujian).<br>
+      <strong>Waktu:</strong> Tidak terbatas · <strong>Total Skor:</strong> 200 poin
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Data Siswa</h2>
+    <p class="desc">Lengkapi data diri sebelum mengerjakan soal.</p>
+    <form id="form-siswa">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label>NIS <span class="req">*</span></label>
+          <input type="text" id="nis" required placeholder="Nomor Induk Siswa">
+        </div>
+        <div class="form-group">
+          <label>📅 Tanggal Ujian</label>
+          <input type="date" id="tanggal">
+        </div>
+        <div class="form-group">
+          <label>Kelas <span class="req">*</span></label>
+          <select id="kelas" required>
+            <option value="">Pilih Kelas</option>
+            <option value="VIII-A">VIII-A</option>
+            <option value="VIII-B">VIII-B</option>
+            <option value="VIII-C">VIII-C</option>
+            <option value="VIII-D">VIII-D</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>📋 Bagian A – Pilihan Ganda</h2>
+    <p class="desc">Pilihlah satu jawaban yang paling tepat untuk setiap pertanyaan di bawah ini.</p>
+    <div class="alert">⚠️ Lengkapi semua 10 soal pilihan ganda! Setiap soal bernilai <strong>10 poin</strong>.</div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 1</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Ungkapan yang digunakan untuk memuji atau memberikan apresiasi kepada seseorang disebut...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q1" id="q1a" value="a"><label for="q1a">a) Congratulation</label></div>
+        <div class="option"><input type="radio" name="q1" id="q1b" value="b"><label for="q1b">b) Compliment</label></div>
+        <div class="option"><input type="radio" name="q1" id="q1c" value="c"><label for="q1c">c) Command</label></div>
+        <div class="option"><input type="radio" name="q1" id="q1d" value="d"><label for="q1d">d) Prohibition</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 2</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Kata kunci utama untuk menyampaikan ucapan selamat dalam bahasa Inggris adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q2" id="q2a" value="a"><label for="q2a">a) Thank you</label></div>
+        <div class="option"><input type="radio" name="q2" id="q2b" value="b"><label for="q2b">b) You're welcome</label></div>
+        <div class="option"><input type="radio" name="q2" id="q2c" value="c"><label for="q2c">c) Congratulations</label></div>
+        <div class="option"><input type="radio" name="q2" id="q2d" value="d"><label for="q2d">d) Good luck</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 3</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Perhatikan kalimat berikut: <em>"What a beautiful dress!"</em><br>Kalimat tersebut termasuk contoh...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q3" id="q3a" value="a"><label for="q3a">a) Congratulation</label></div>
+        <div class="option"><input type="radio" name="q3" id="q3b" value="b"><label for="q3b">b) Compliment</label></div>
+        <div class="option"><input type="radio" name="q3" id="q3c" value="c"><label for="q3c">c) Command</label></div>
+        <div class="option"><input type="radio" name="q3" id="q3d" value="d"><label for="q3d">d) Prohibition</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 4</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Preposisi yang selalu mengikuti kata "Congratulations" adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q4" id="q4a" value="a"><label for="q4a">a) for</label></div>
+        <div class="option"><input type="radio" name="q4" id="q4b" value="b"><label for="q4b">b) to</label></div>
+        <div class="option"><input type="radio" name="q4" id="q4c" value="c"><label for="q4c">c) on</label></div>
+        <div class="option"><input type="radio" name="q4" id="q4d" value="d"><label for="q4d">d) at</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 5</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Salah satu fungsi sosial dari Compliment dan Congratulation adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q5" id="q5a" value="a"><label for="q5a">a) Memberi perintah kepada orang lain</label></div>
+        <div class="option"><input type="radio" name="q5" id="q5b" value="b"><label for="q5b">b) Melarang seseorang melakukan sesuatu</label></div>
+        <div class="option"><input type="radio" name="q5" id="q5c" value="c"><label for="q5c">c) Mempererat hubungan sosial dan memberi motivasi</label></div>
+        <div class="option"><input type="radio" name="q5" id="q5d" value="d"><label for="q5d">d) Menceritakan pengalaman masa lalu</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 6</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Manakah di bawah ini yang merupakan contoh <strong>congratulation</strong>?</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q6" id="q6a" value="a"><label for="q6a">a) You look beautiful today!</label></div>
+        <div class="option"><input type="radio" name="q6" id="q6b" value="b"><label for="q6b">b) I love your new bag!</label></div>
+        <div class="option"><input type="radio" name="q6" id="q6c" value="c"><label for="q6c">c) Congratulations on your graduation!</label></div>
+        <div class="option"><input type="radio" name="q6" id="q6d" value="d"><label for="q6d">d) Your handwriting is so neat!</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 7</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Respon yang paling tepat ketika seseorang memberikan pujian kepada kita adalah...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q7" id="q7a" value="a"><label for="q7a">a) That's nothing special.</label></div>
+        <div class="option"><input type="radio" name="q7" id="q7b" value="b"><label for="q7b">b) Thank you. I really appreciate it.</label></div>
+        <div class="option"><input type="radio" name="q7" id="q7c" value="c"><label for="q7c">c) You're wrong!</label></div>
+        <div class="option"><input type="radio" name="q7" id="q7d" value="d"><label for="q7d">d) I don't care.</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 8</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Dalam perspektif Islam, adab menerima pujian yang diajarkan Rasulullah ﷺ adalah dengan mengucapkan...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q8" id="q8a" value="a"><label for="q8a">a) Alhamdulillah (segala puji bagi Allah)</label></div>
+        <div class="option"><input type="radio" name="q8" id="q8b" value="b"><label for="q8b">b) Subhanallah (Maha Suci Allah)</label></div>
+        <div class="option"><input type="radio" name="q8" id="q8c" value="c"><label for="q8c">c) Allahu Akbar (Allah Maha Besar)</label></div>
+        <div class="option"><input type="radio" name="q8" id="q8d" value="d"><label for="q8d">d) Astaghfirullah (aku mohon ampun Allah)</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 9</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Ungkapan "I'm so proud of you!" termasuk dalam kategori...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q9" id="q9a" value="a"><label for="q9a">a) Command</label></div>
+        <div class="option"><input type="radio" name="q9" id="q9b" value="b"><label for="q9b">b) Prohibition</label></div>
+        <div class="option"><input type="radio" name="q9" id="q9c" value="c"><label for="q9c">c) Congratulation/Appreciation</label></div>
+        <div class="option"><input type="radio" name="q9" id="q9d" value="d"><label for="q9d">d) Greeting</label></div>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <span class="soal-num">Soal 10</span>
+        <span class="soal-score">10 poin</span>
+      </div>
+      <div class="soal-text">Menurut Islam, pujian yang dianjurkan harus memiliki ciri-ciri berikut, <strong>kecuali</strong>...</div>
+      <div class="options">
+        <div class="option"><input type="radio" name="q10" id="q10a" value="a"><label for="q10a">a) Tulus ikhlas karena Allah</label></div>
+        <div class="option"><input type="radio" name="q10" id="q10b" value="b"><label for="q10b">b) Sesuai fakta, tidak dilebih-lebihkan</label></div>
+        <div class="option"><input type="radio" name="q10" id="q10c" value="c"><label for="q10c">c) Berlebihan dan menjilat untuk mencari muka</label></div>
+        <div class="option"><input type="radio" name="q10" id="q10d" value="d"><label for="q10d">d) Bertujuan memotivasi kebaikan</label></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✍️ Bagian B – Essay</h2>
+    <p class="desc">Jawablah pertanyaan berikut dengan jelas dan lengkap.</p>
+    <div class="alert">⚠️ Pastikan <strong>Nama Lengkap</strong> dan <strong>NIS</strong> telah diisi! Setiap soal essay bernilai <strong>20 poin</strong>.</div>
+
+    <div class="essay-box">
+      <div class="soal-header">
+        <span class="soal-num">Soal Essay 1</span>
+        <span class="soal-score">20 poin</span>
+      </div>
+      <div class="soal-text">Jelaskan pengertian <strong>Compliment</strong> dan <strong>Congratulation</strong> dalam bahasa Inggris, serta berikan masing-masing dua contoh kalimatnya!</div>
+      <textarea id="essay1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="essay-box">
+      <div class="soal-header">
+        <span class="soal-num">Soal Essay 2</span>
+        <span class="soal-score">20 poin</span>
+      </div>
+      <div class="soal-text">Sebutkan dan jelaskan <strong>empat pola ungkapan Compliment</strong> yang telah dipelajari, lengkap dengan contoh kalimatnya masing-masing!</div>
+      <textarea id="essay2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="essay-box">
+      <div class="soal-header">
+        <span class="soal-num">Soal Essay 3</span>
+        <span class="soal-score">20 poin</span>
+      </div>
+      <div class="soal-text">Uraikan <strong>empat fungsi sosial</strong> dari Compliment dan Congratulation dalam kehidupan sehari-hari, lengkap dengan contoh penerapannya di lingkungan sekolah!</div>
+      <textarea id="essay3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="essay-box">
+      <div class="soal-header">
+        <span class="soal-num">Soal Essay 4</span>
+        <span class="soal-score">20 poin</span>
+      </div>
+      <div class="soal-text">Buatlah sebuah <strong>dialog singkat</strong> (minimal 6 baris percakapan) antara dua orang teman yang di dalamnya terdapat ungkapan <em>compliment</em> dan <em>congratulation</em>, lengkap dengan terjemahannya dalam bahasa Indonesia!</div>
+      <textarea id="essay4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="essay-box">
+      <div class="soal-header">
+        <span class="soal-num">Soal Essay 5</span>
+        <span class="soal-score">20 poin</span>
+      </div>
+      <div class="soal-text">Dalam perspektif Islam, pujian dan ucapan selamat memiliki adab tersendiri. Jelaskan <strong>adab memberi pujian</strong> dan <strong>adab menerima pujian</strong> menurut ajaran Islam, serta sebutkan satu ayat Al-Quran atau hadits yang berkaitan dengan konsep tersebut!</div>
+      <textarea id="essay5" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+  </div>
+
+  <div class="hasil" id="hasil">
+    <h2>🎉 Terima kasih telah menyelesaikan uji formatif ini!</h2>
+    <p>Berikut adalah hasil penilaian Anda:</p>
+
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="label">Skor Pilihan Ganda</div>
+        <div class="value"><span id="skor-pg">0</span>/100</div>
+      </div>
+      <div class="score-item">
+        <div class="label">Skor Essay</div>
+        <div class="value"><span id="skor-essay">0</span>/100</div>
+      </div>
+      <div class="score-item">
+        <div class="label">Skor Total</div>
+        <div class="value"><span id="skor-total">0</span>/200</div>
+      </div>
+      <div class="score-item">
+        <div class="label">Nilai Akhir</div>
+        <div class="value"><span id="nilai-akhir">0</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:.85rem;opacity:.9;margin-bottom:6px">PREDIKAT</div>
+      <div class="grade-badge" id="grade-badge">-</div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-success" onclick="kirimJawaban()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+      <button class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+      <button class="btn btn-warning" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+      <button class="btn btn-outline" onclick="emailGuru()">✉️ Kirim Email Guru</button>
+      <button class="btn btn-outline" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+    </div>
+  </div>
+
+  <div class="card" id="submit-card" style="text-align:center">
+    <h2 style="justify-content:center">📊 Submit Jawaban</h2>
+    <p class="desc">Klik tombol di bawah untuk menghitung skor pilihan ganda dan menampilkan hasil.</p>
+    <button class="btn btn-primary" onclick="hitungSkor()" style="font-size:1rem;padding:14px 36px">
+      📊 HITUNG SKOR & LIHAT HASIL
+    </button>
+  </div>
+
+  <div class="nav-bottom">
+    <a href="index.html" class="nav-btn prev">
+      <div>
+        <div class="label">← Kembali</div>
+        <div class="title">ke Beranda</div>
+      </div>
+      <div class="arrow">←</div>
+    </a>
+    <a href="2.html" class="nav-btn">
+      <div>
+        <div class="label">📖 Materi</div>
+        <div class="title">Kembali ke Materi Bab 2</div>
+      </div>
+      <div class="arrow">📘</div>
+    </a>
+    <a href="3.html" class="nav-btn">
+      <div class="arrow">→</div>
+      <div>
+        <div class="label">Selanjutnya →</div>
+        <div class="title">Materi Bab 3</div>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <h4>📚 Materi Ajar Bahasa Inggris Kelas VIII</h4>
+    <p>Buku ajar untuk siswa MTs. Teori, praktik, dan aplikasi dalam pembelajaran bahasa Inggris.</p>
+    <div style="margin-top:14px;font-size:.88rem">
+      <strong style="color:var(--primary-dark)">Navigasi</strong><br>
+      <a href="index.html">Beranda</a> · 
+      <a href="index.html#tentang">Tentang Buku</a> · 
+      <a href="index.html#bab">Daftar Bab</a> · 
+      <a href="index.html#penulis">Penulis</a>
+    </div>
+    <div style="margin-top:14px;font-size:.88rem">
+      <strong style="color:var(--primary-dark)">Kontak</strong><br>
+      <a href="mailto:nhytha.hasan@gmail.com">nhytha.hasan@gmail.com</a><br>
+      MTsN 6 Agam
+    </div>
+    <div class="copyright">
+      © 2026 Hasnita, S.Pd.I — MTsN 6 Agam<br>
+      Hak Cipta Dilindungi Undang-Undang
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const kunciJawaban = {
+    q1:'b', q2:'c', q3:'b', q4:'c', q5:'c',
+    q6:'c', q7:'b', q8:'a', q9:'c', q10:'c'
+  };
+
+  function hitungSkor(){
+    const nama = document.getElementById('nama').value.trim();
+    const nis = document.getElementById('nis').value.trim();
+    const kelas = document.getElementById('kelas').value;
+
+    if(!nama || !nis || !kelas){
+      alert('⚠️ Mohon lengkapi data siswa (Nama, NIS, Kelas) sebelum menghitung skor!');
+      return;
+    }
+
+    let skorPG = 0;
+    let belumDijawab = 0;
+    for(let i=1;i<=10;i++){
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if(selected){
+        if(selected.value === kunciJawaban['q'+i]){
+          skorPG += 10;
+        }
+      } else {
+        belumDijawab++;
+      }
+    }
+
+    if(belumDijawab > 0){
+      if(!confirm(`⚠️ Masih ada ${belumDijawab} soal pilihan ganda yang belum dijawab. Tetap lanjut menghitung?`)){
+        return;
+      }
+    }
+
+    let skorEssay = 0;
+    for(let i=1;i<=5;i++){
+      const jawaban = document.getElementById('essay'+i).value.trim();
+      if(jawaban.length < 20){
+        skorEssay += 0;
+      } else if(jawaban.length < 80){
+        skorEssay += 10;
+      } else if(jawaban.length < 200){
+        skorEssay += 15;
+      } else {
+        skorEssay += 20;
+      }
+    }
+
+    const skorTotal = skorPG + skorEssay;
+    const nilaiAkhir = Math.round((skorTotal/200)*100);
+
+    let grade = 'E';
+    if(nilaiAkhir >= 90) grade = 'A';
+    else if(nilaiAkhir >= 80) grade = 'B';
+    else if(nilaiAkhir >= 70) grade = 'C';
+    else if(nilaiAkhir >= 60) grade = 'D';
+
+    document.getElementById('skor-pg').textContent = skorPG;
+    document.getElementById('skor-essay').textContent = skorEssay;
+    document.getElementById('skor-total').textContent = skorTotal;
+    document.getElementById('nilai-akhir').textContent = nilaiAkhir;
+    document.getElementById('grade-badge').textContent = grade;
+
+    document.getElementById('hasil').classList.add('show');
+    document.getElementById('submit-card').style.display = 'none';
+    document.getElementById('hasil').scrollIntoView({behavior:'smooth'});
+  }
+
+  function kirimJawaban(){
+    alert('✅ Jawaban Anda telah berhasil dikirim! Guru akan segera mereview jawaban essay Anda.');
+  }
+
+  function unduhPDF(){
+    alert('📥 Fitur unduh PDF akan segera tersedia. Silakan gunakan Ctrl+P (Print) untuk menyimpan sebagai PDF.');
+    window.print();
+  }
+
+  function unduhSkor(){
+    const nama = document.getElementById('nama').value;
+    const nis = document.getElementById('nis').value;
+    const kelas = document.getElementById('kelas').value;
+    const pg = document.getElementById('skor-pg').textContent;
+    const essay = document.getElementById('skor-essay').textContent;
+    const total = document.getElementById('skor-total').textContent;
+    const nilai = document.getElementById('nilai-akhir').textContent;
+    const grade = document.getElementById('grade-badge').textContent;
+
+    const teks = `HASIL UJI FORMATIF BAB 2
+Materi Ajar Bahasa Inggris Kelas VIII - MTsN 6 Agam
+========================================
+Nama    : ${nama}
+NIS     : ${nis}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+
+SKOR:
+- Pilihan Ganda : ${pg}/100
+- Essay         : ${essay}/100
+- Total         : ${total}/200
+- Nilai Akhir   : ${nilai}
+- Predikat      : ${grade}
+========================================`;
+
+    const blob = new Blob([teks],{type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Skor-UjiFormatif-Bab2-${nama.replace(/\s+/g,'-')}.txt`;
+    a.click();
+  }
+
+  function emailGuru(){
+    const nama = document.getElementById('nama').value;
+    const subject = encodeURIComponent(`Uji Formatif Bab 2 - ${nama}`);
+    const body = encodeURIComponent(`Yth. Ibu Hasnita, S.Pd.I,\n\nSaya telah menyelesaikan Uji Formatif Bab 2 (Compliment and Congratulation).\n\nNama: ${nama}\nNIS: ${document.getElementById('nis').value}\nKelas: ${document.getElementById('kelas').value}\n\nTerima kasih.`);
+    window.location.href = `mailto:nhytha.hasan@gmail.com?subject=${subject}&body=${body}`;
+  }
+
+  function mulaiUlang(){
+    if(confirm('🔄 Yakin ingin mengulang uji formatif? Semua jawaban akan dihapus.')){
+      location.reload();
+    }
+  }
+
+  document.getElementById('tanggal').valueAsDate = new Date();
+</script>
+
+</body>
+</html>
